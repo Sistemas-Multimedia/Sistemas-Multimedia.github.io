@@ -1,6 +1,6 @@
 <!DOCTYPE html> 
 <html lang='en-US' xml:lang='en-US'> 
-<head> <title> (Digital Re-)Quantization</title> 
+<head> <title>(Digital Re-)Quantization</title> 
 <meta charset='utf-8' /> 
 <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
 <meta content='width=device-width,initial-scale=1' name='viewport' /> 
@@ -17,12 +17,12 @@
 
                                                                   
 
-<h2 class='titleHead'> <a href='https://sistemas-multimedia.github.io/contents/quantization/'>(Digital Re-)Quantization</a></h2>
- <div class='author'> <a href='https://vicente-gonzalez-ruiz.github.io/'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>-  </span><a href='https://www.ual.es/universidad/departamentos/informatica'><span class='ecrm-1200'>Departamento de Informática</span></a> <span class='ecrm-1200'>-  </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
-<div class='date'><span class='ecrm-1200'>February 27, 2026</span></div>
+<h1 class='titleHead'><a href='https://sistemas-multimedia.github.io/contents/quantization/'>(Digital Re-)Quantization</a></h1>
+ <div class='author'><a href='https://vicente-gonzalez-ruiz.github.io/'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es/universidad/departamentos/informatica'><span class='ecrm-1200'>Departamento de Informática</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
+<div class='date'><span class='ecrm-1200'>December 20, 2026</span></div>
    </div>
    
-   <h3 class='likesectionHead' id='contents'><a id='x1-1000'></a>Contents</h3>
+   <h3 class='likesectionHead' id='contents'> <a id='x1-1000'></a>Contents</h3>
    <div class='tableofcontents'>
    <span class='sectionToc'>1 <a href='#what-is-quantization' id='QQ2-1-2'>What is quantization?</a></span>
 <br />   <span class='sectionToc'>2 <a href='#what-is-digital-requantization' id='QQ2-1-3'>What is (digital re-)quantization?</a></span>
@@ -32,35 +32,36 @@
 <br />   <span class='subsectionToc'>4.2 <a href='#uniform-vs-nonuniform-quantizers' id='QQ2-1-7'>Uniform VS non-uniform quantizers</a></span>
 <br />   <span class='subsectionToc'>4.3 <a href='#static-vs-adaptive-quantizers' id='QQ2-1-8'>Static VS adaptive quantizers</a></span>
 <br />   <span class='sectionToc'>5 <a href='#deadzone-quantization' id='QQ2-1-9'>Deadzone quantization</a></span>
-<br />   <span class='sectionToc'>6 <a href='#lloydmax-quantization' id='QQ2-1-11'>Lloyd-Max quantization</a></span>
-<br />   <span class='sectionToc'>7 <a href='#vector-quantization-applied-to-the-spatial-domain' id='QQ2-1-13'>Vector quantization applied to the spatial domain</a></span>
-<br />   <span class='sectionToc'>8 <a href='#vector-quantization-applied-to-the-rgb-domain' id='QQ2-1-15'>Vector quantization applied to the <span class='mathjax-inline'>\(\text {RGB}\)</span> domain</a></span>
-<br />   <span class='sectionToc'>9 <a href='#increasing-the-snr' id='QQ2-1-17'>Increasing the SNR</a></span>
-<br />   <span class='sectionToc'>10 <a href='#references' id='QQ2-1-18'>References</a></span>
+<br />   <span class='subsectionToc'>5.1 <a href='#the-reconstruction-offset' id='QQ2-1-10'>The reconstruction offset</a></span>
+<br />   <span class='sectionToc'>6 <a href='#lloydmax-quantization' id='QQ2-1-12'>Lloyd-Max quantization</a></span>
+<br />   <span class='sectionToc'>7 <a href='#vector-quantization-applied-to-the-spatial-domain' id='QQ2-1-14'>Vector quantization applied to the spatial domain</a></span>
+<br />   <span class='sectionToc'>8 <a href='#vector-quantization-applied-to-the-rgb-domain' id='QQ2-1-16'>Vector quantization applied to the <span class='mathjax-inline'>\(\text {RGB}\)</span> domain</a></span>
+<br />   <span class='sectionToc'>9 <a href='#increasing-the-snr' id='QQ2-1-18'>Increasing the SNR</a></span>
+<br />   <span class='sectionToc'>10 <a href='#references' id='QQ2-1-19'>References</a></span>
    </div>
    
-   <h3 class='sectionHead' id='what-is-quantization'><span class='titlemark'>1   </span> <a id='x1-20001'></a>What is quantization?</h3>
-<!-- l. 16 --><p class='noindent'>In Information Theory <span class='cite'>[<a href='#Xvruiz__information_theory'>3</a>]</span>, quantization <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>, <a href='#Xvruiz__signal_quantization'>5</a>, <a href='#Xvruiz__trellis_quantization'>6</a>, <a href='#Xvruiz__vector_quantization'>7</a>]</span> is any mapping process between
+   <h3 class='sectionHead' id='what-is-quantization'><span class='titlemark'>1   </span>   <a id='x1-20001'></a>What is quantization?</h3>
+<!-- l. 16 --><p class='noindent'>In Information Theory <span class='cite'>[<a href='#Xvruiz__information_theory'>5</a>]</span>, quantization <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>, <a href='#Xvruiz__signal_quantization'>7</a>, <a href='#Xvruiz__trellis_quantization'>8</a>, <a href='#Xvruiz__vector_quantization'>9</a>]</span> is any mapping process between
 two sets of elements <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span>, where all elements of <span class='mathjax-inline'>\(A\)</span> are associated with one (not
 necessarily the same) element of <span class='mathjax-inline'>\(B\)</span>, being <span class='mathjax-inline'>\(|A|&gt;|B|\)</span>, where <span class='mathjax-inline'>\(|\cdot |\)</span> represents the order (the number of
 elements) of a set.
-</p><!-- l. 23 --><p class='indent'>   Notice that, when <span class='mathjax-inline'>\(|A|&gt;|B|\)</span>, quantization is an irreversible process because at least two elements
-of <span class='mathjax-inline'>\(A\)</span> will be mapped to the same element of <span class='mathjax-inline'>\(B\)</span>, and therefore, there is no way to find the reverse
-mapping<span class='footnote-mark'><a href='#fn1x0' id='fn1x0-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x1-2001f1'></a>.
                                                                   
 
                                                                   
+</p><!-- l. 23 --><p class='indent'>   Notice that, when <span class='mathjax-inline'>\(|A|&gt;|B|\)</span>, quantization is an irreversible process because at least two elements
+of <span class='mathjax-inline'>\(A\)</span> will be mapped to the same element of <span class='mathjax-inline'>\(B\)</span>, and therefore, there is no way to find the reverse
+mapping<span class='footnote-mark'><a href='#fn1x0' id='fn1x0-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x1-2001f1'></a>.
    
 </p>
-   <h3 class='sectionHead' id='what-is-digital-requantization'><span class='titlemark'>2   </span> <a id='x1-30002'></a>What is (digital re-)quantization?</h3>
-<!-- l. 33 --><p class='noindent'>In the quantization of digital signals <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>, <a href='#Xvruiz__vector_quantization'>7</a>]</span>, the elements of <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span> are digital samples
-<span class='cite'>[<a href='#Xvruiz__signal_quantization'>5</a>]</span>. Since, by definition, digital samples have been quantized to be converted from the
+   <h3 class='sectionHead' id='what-is-digital-requantization'><span class='titlemark'>2   </span>   <a id='x1-30002'></a>What is (digital re-)quantization?</h3>
+<!-- l. 33 --><p class='noindent'>In the quantization of digital signals <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>, <a href='#Xvruiz__vector_quantization'>9</a>]</span>, the elements of <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span> are digital samples
+<span class='cite'>[<a href='#Xvruiz__signal_quantization'>7</a>]</span>. Since, by definition, digital samples have been quantized to be converted from the
 analog world to the digital one, we are actually applying a re-quantization.
 Again, if <span class='mathjax-inline'>\(|A|&gt;|B|\)</span>, such quantization implies a loss of information in the quantized
 signal.
    
 </p>
-   <h3 class='sectionHead' id='basic-terminology'><span class='titlemark'>3   </span> <a id='x1-40003'></a>Basic terminology</h3>
+   <h3 class='sectionHead' id='basic-terminology'><span class='titlemark'>3   </span>   <a id='x1-40003'></a>Basic terminology</h3>
 <!-- l. 47 --><p class='noindent'>When working with 1D signals, quantizers divide the range of possible
 input values that the samples can take into a collection of non-overlapped
 intervals<span class='footnote-mark'><a href='#fn2x0' id='fn2x0-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x1-4001f2'></a>.
@@ -69,42 +70,42 @@ the quantized domain represents all the input possible values that fall into an 
 is called the <span class='ecti-1000'>representation level </span>of the interval.
    
 </p>
-   <h3 class='sectionHead' id='types-of-quantizers'><span class='titlemark'>4   </span> <a id='x1-50004'></a>Types of quantizers</h3>
+   <h3 class='sectionHead' id='types-of-quantizers'><span class='titlemark'>4   </span>   <a id='x1-50004'></a>Types of quantizers</h3>
    
-   <h4 class='subsectionHead' id='scalar-quantizers-vs-vector-quantizers'><span class='titlemark'>4.1   </span> <a id='x1-60004.1'></a>Scalar quantizers VS Vector quantizers</h4>
+   <h4 class='subsectionHead' id='scalar-quantizers-vs-vector-quantizers'><span class='titlemark'>4.1   </span>   <a id='x1-60004.1'></a>Scalar quantizers VS Vector quantizers</h4>
 <!-- l. 65 --><p class='noindent'>When quantization maps single elements of <span class='mathjax-inline'>\(A\)</span> to single elements of <span class='mathjax-inline'>\(B\)</span>, the quantizer is said to
-be <span class='ecti-1000'>scalar</span> <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> (Scalar Quantization, SQ). When tuples (<span class='ecti-1000'>vectors</span>) of elements are mapped,
-Vector Quantization (VQ) is used <span class='cite'>[<a href='#Xvruiz__vector_quantization'>7</a>]</span>. Notice that this classification is not related to the
+be <span class='ecti-1000'>scalar</span> <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> (Scalar Quantization, SQ). When tuples (<span class='ecti-1000'>vectors</span>) of elements are mapped,
+Vector Quantization (VQ) is used <span class='cite'>[<a href='#Xvruiz__vector_quantization'>9</a>]</span>. Notice that this classification is not related to the
 dimensionality<span class='footnote-mark'><a href='#fn3x0' id='fn3x0-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x1-6001f3'></a>
 of the signal, but whether the samples are processed independently or whether they
 are quantized by tuples. In this last case, we can exploit the correlation between
 samples.
    
-</p>
-   <h4 class='subsectionHead' id='uniform-vs-nonuniform-quantizers'><span class='titlemark'>4.2   </span> <a id='x1-70004.2'></a>Uniform VS non-uniform quantizers</h4>
                                                                   
 
                                                                   
-<!-- l. 82 --><p class='noindent'>In an uniform quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span>, all the intervals have the same the size, which is equal to the quantization
+</p>
+   <h4 class='subsectionHead' id='uniform-vs-nonuniform-quantizers'><span class='titlemark'>4.2   </span>   <a id='x1-70004.2'></a>Uniform VS non-uniform quantizers</h4>
+<!-- l. 82 --><p class='noindent'>In an uniform quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span>, all the intervals have the same the size, which is equal to the quantization
 step size, <span class='mathjax-inline'>\(\Delta \)</span>.<span class='footnote-mark'><a href='#fn4x0' id='fn4x0-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x1-7001f4'></a>
-In a non-uniform quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span>, at least one of the intervals is different to the rest.
-For example, a deadzone quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> has an interval size for the representation level
+In a non-uniform quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span>, at least one of the intervals is different to the rest.
+For example, a deadzone quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> has an interval size for the representation level
 0 that doubles the size of the the rest of intervals. Another example of a non-uniform
-quantizer is a  <a href='https://en.wikipedia.org/wiki/Lloyd%27s_algorithm'>Lloyd-Max quantizer</a> <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> because it divides the range of input values in
+quantizer is a <a href='https://en.wikipedia.org/wiki/Lloyd%27s_algorithm'>Lloyd-Max quantizer</a> <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> because it divides the range of input values in
 a set of intervals whose size is inversely proportional to the probability of using such
 interval.
    
 </p>
-   <h4 class='subsectionHead' id='static-vs-adaptive-quantizers'><span class='titlemark'>4.3   </span> <a id='x1-80004.3'></a>Static VS adaptive quantizers</h4>
+   <h4 class='subsectionHead' id='static-vs-adaptive-quantizers'><span class='titlemark'>4.3   </span>   <a id='x1-80004.3'></a>Static VS adaptive quantizers</h4>
 <!-- l. 101 --><p class='noindent'>Static quantizers do not modify the partitioning of the input signal’s dynamic range
 (the decision levels), nor the representation level assigned to each interval. On the
 contrary, adaptive quantizers adapt such parameters to the sequence of samples that are
 quantizing.<span class='footnote-mark'><a href='#fn5x0' id='fn5x0-bk'><sup class='textsuperscript'>5</sup></a></span><a id='x1-8001f5'></a>
-A Jayant quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> is a example of adaptive quantization.
+A Jayant quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> is a example of adaptive quantization.
    
 </p>
-   <h3 class='sectionHead' id='deadzone-quantization'><span class='titlemark'>5   </span> <a id='x1-90005'></a>Deadzone quantization</h3>
-<!-- l. 118 --><p class='noindent'>Deadzone quantizers <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> are static quasi-uniform scalar quantizers. These
+   <h3 class='sectionHead' id='deadzone-quantization'><span class='titlemark'>5   </span>   <a id='x1-90005'></a>Deadzone quantization</h3>
+<!-- l. 118 --><p class='noindent'>Deadzone quantizers <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> are static quasi-uniform scalar quantizers. These
 are used frequently in lossy compression systems because when the
 quantization step size is a power of two and the input sample values are
 integers<span class='footnote-mark'><a href='#fn6x0' id='fn6x0-bk'><sup class='textsuperscript'>6</sup></a></span><a id='x1-9001f6'></a>,
@@ -117,7 +118,7 @@ quantizer.
 systems is that it tends to remove electronic noise more than other scalar
 quantizers where the signal is weaker. If we suppose that the signal has 0
 mean<span class='footnote-mark'><a href='#fn7x0' id='fn7x0-bk'><sup class='textsuperscript'>7</sup></a></span><a id='x1-9003f7'></a> and
-that the dead-zone is placed where the  <a href='https://en.wikipedia.org/wiki/Signal-to-noise_ratio'>SNR</a> is smaller, we basically replace electronic noise by
+that the dead-zone is placed where the <a href='https://en.wikipedia.org/wiki/Signal-to-noise_ratio'>SNR</a> is smaller, we basically replace electronic noise by
 quantization noise<span class='footnote-mark'><a href='#fn8x0' id='fn8x0-bk'><sup class='textsuperscript'>8</sup></a></span><a id='x1-9005f8'></a>.
 Obviously, this does not improve the RD performance of the encoder,
 but the perceived (subjective) quality is increased for the same bit
@@ -127,69 +128,98 @@ rate.<span class='footnote-mark'><a href='#fn9x0' id='fn9x0-bk'><sup class='text
 
                                                                   
 </p>
-   <h4 class='likesubsectionHead' id='resources'><a id='x1-10000'></a>Resources</h4>
-<!-- l. 145 --><p class='noindent'>
-     </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-10002x1'> <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/deadzone.ipynb'>deadzone.ipynb</a>: Notebook showing the use of <span class='ectt-1000'>deadzone.py </span>in VCF.</li></ol>
+   <h4 class='subsectionHead' id='the-reconstruction-offset'><span class='titlemark'>5.1   </span>   <a id='x1-100005.1'></a>The reconstruction offset</h4>
+<!-- l. 146 --><p class='noindent'>A deadzone quantizer truncates, </p><div class='mathjax-env mathjax-equation'>\begin{equation} k = \mathrm {sign}(x)\left \lfloor \frac {|x|}{\Delta }\right \rfloor , \end{equation}</div>
+<p><a id='x1-10001r1'></a>
+<!-- l. 150 --></p><p class='indent'>   so all the samples with the same sign and <span class='mathjax-inline'>\(|x|\in [|k|\Delta , (|k|+1)\Delta )\)</span> share the index <span class='mathjax-inline'>\(k\)</span>, and the decoder must
+select a representation level for all of them: </p><div class='mathjax-env mathjax-equation'>\begin{equation} y = \mathrm {sign}(k)(|k|+r)\Delta , \qquad 0\leq r&lt;1, \end{equation}</div>
+<p><a id='x1-10002r2'></a>
+<!-- l. 156 --></p><p class='indent'>   where <span class='mathjax-inline'>\(r\)</span> is the <span class='ecti-1000'>reconstruction offset</span>. For example, if <span class='mathjax-inline'>\(\Delta =32\)</span>, the index <span class='mathjax-inline'>\(k=1\)</span> represents the
+samples in <span class='mathjax-inline'>\([32, 64)\)</span>, and it is decoded as 32 with <span class='mathjax-inline'>\(r=0\)</span>, and as 48 (the center of the interval) with <span class='mathjax-inline'>\(r=0.5\)</span>.
+The index 0 is always decoded as 0.
+</p><!-- l. 161 --><p class='indent'>   With <span class='mathjax-inline'>\(r=0\)</span>, the absolute value of the samples is always underestimated. The
+<span class='mathjax-inline'>\(r\)</span> that minimizes the MSE is the mean position of the samples in the
+interval.<span class='footnote-mark'><a href='#fn10x0' id='fn10x0-bk'><sup class='textsuperscript'>10</sup></a></span><a id='x1-10003f10'></a>
+If the samples were uniformly distributed, it would be 0.5, but the transform
+coefficients are concentrated around 0 (their distribution is similar to a Laplacian), so
+it is usually smaller.
+</p><!-- l. 170 --><p class='indent'>   Notice that the code-stream does not depend on <span class='mathjax-inline'>\(r\)</span> (in an image codec, only the
+decoder uses it), so the distortion decreases without increasing the rate. In VCF, <span class='mathjax-inline'>\(r\)</span> is
+the parameter <span class='ectt-1000'>-r </span>of the decoder (0 by default). This is the RMSE of the first frame
+of the sequence <span class='ecti-1000'>mobile</span>, with <span class='mathjax-inline'>\(\Delta =64\)</span>:
+</p>
+<div class='center'>
+<!-- l. 176 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /><col id='TBL-2-5' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-1-1' style='white-space:normal; text-align:left;'> Transform     </td><td class='td11' id='TBL-2-1-2' style='white-space:normal; text-align:right;'>     <span class='mathjax-inline'>\(r=0\)</span> </td><td class='td11' id='TBL-2-1-3' style='white-space:normal; text-align:right;'>     <span class='mathjax-inline'>\(r=0.3\)</span> </td><td class='td11' id='TBL-2-1-4' style='white-space:normal; text-align:right;'>     <span class='mathjax-inline'>\(r=0.45\)</span> </td><td class='td11' id='TBL-2-1-5' style='white-space:normal; text-align:right;'>     <span class='mathjax-inline'>\(r=0.5\)</span> </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-2-1' style='white-space:normal; text-align:left;'> 2D-DCT </td><td class='td11' id='TBL-2-2-2' style='white-space:normal; text-align:right;'> 22.75 </td><td class='td11' id='TBL-2-2-3' style='white-space:normal; text-align:right;'> 20.99 </td><td class='td11' id='TBL-2-2-4' style='white-space:normal; text-align:right;'> 20.67 </td><td class='td11' id='TBL-2-2-5' style='white-space:normal; text-align:right;'> 20.65</td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-3-1' style='white-space:normal; text-align:left;'> 2D-DWT       </td><td class='td11' id='TBL-2-3-2' style='white-space:normal; text-align:right;'> 23.48  </td><td class='td11' id='TBL-2-3-3' style='white-space:normal; text-align:right;'> 21.95  </td><td class='td11' id='TBL-2-3-4' style='white-space:normal; text-align:right;'> 21.73  </td><td class='td11' id='TBL-2-3-5' style='white-space:normal; text-align:right;'> 21.74  </td></tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-4-1' style='white-space:normal; text-align:left;'> 2D-KLT </td><td class='td11' id='TBL-2-4-2' style='white-space:normal; text-align:right;'> 22.56 </td><td class='td11' id='TBL-2-4-3' style='white-space:normal; text-align:right;'> 20.84 </td><td class='td11' id='TBL-2-4-4' style='white-space:normal; text-align:right;'> 20.56 </td><td class='td11' id='TBL-2-4-5' style='white-space:normal; text-align:right;'> 20.56</td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-5-1' style='white-space:normal; text-align:left;'> 2D-MDCT     </td><td class='td11' id='TBL-2-5-2' style='white-space:normal; text-align:right;'> 22.07  </td><td class='td11' id='TBL-2-5-3' style='white-space:normal; text-align:right;'> 20.46  </td><td class='td11' id='TBL-2-5-4' style='white-space:normal; text-align:right;'> 20.20  </td><td class='td11' id='TBL-2-5-5' style='white-space:normal; text-align:right;'> 20.21  </td>
+</tr><tr id='TBL-2-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-6-1' style='white-space:normal; text-align:left;'> None (pixels)  </td><td class='td11' id='TBL-2-6-2' style='white-space:normal; text-align:right;'> 33.01  </td><td class='td11' id='TBL-2-6-3' style='white-space:normal; text-align:right;'> 22.03  </td><td class='td11' id='TBL-2-6-4' style='white-space:normal; text-align:right;'> 19.55  </td><td class='td11' id='TBL-2-6-5' style='white-space:normal; text-align:right;'> 19.49  </td>
+</tr></table>                                                  </div></div>
    
-   <h3 class='sectionHead' id='lloydmax-quantization'><span class='titlemark'>6   </span> <a id='x1-110006'></a>Lloyd-Max quantization</h3>
-<!-- l. 156 --><p class='noindent'>A Lloyd-Max quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>]</span> minimizes quantization noise given a signal with a known
+   <h4 class='likesubsectionHead' id='resources'> <a id='x1-11000'></a>Resources</h4>
+<!-- l. 192 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-11002x1'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/deadzone.ipynb'>deadzone.ipynb</a>: Notebook showing the use of <span class='ectt-1000'>deadzone.py </span>in VCF.</li></ol>
+   
+                                                                  
+
+                                                                  
+   <h3 class='sectionHead' id='lloydmax-quantization'><span class='titlemark'>6   </span>   <a id='x1-120006'></a>Lloyd-Max quantization</h3>
+<!-- l. 203 --><p class='noindent'>A Lloyd-Max quantizer <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>]</span> minimizes quantization noise given a signal with a known
 probabilistic distribution (histogram) of the input samples. As a result, the density of
 quantization intervals is higher where the probability of the samples is higher, and
 <span class='ecti-1000'>vice versa</span>.
-</p><!-- l. 162 --><p class='indent'>   Lloyd-Max quantizers are considered non-uniform quantizers.
+</p><!-- l. 209 --><p class='indent'>   Lloyd-Max quantizers are considered non-uniform quantizers.
 Notice that the histogram must be also known by the decoder to
-“restore”<span class='footnote-mark'><a href='#fn10x0' id='fn10x0-bk'><sup class='textsuperscript'>10</sup></a></span><a id='x1-11001f10'></a>
+“restore”<span class='footnote-mark'><a href='#fn11x0' id='fn11x0-bk'><sup class='textsuperscript'>11</sup></a></span><a id='x1-12001f11'></a>
 the information.
    
 </p>
-   <h4 class='likesubsectionHead' id='resources1'><a id='x1-12000'></a>Resources</h4>
-<!-- l. 171 --><p class='noindent'>
+   <h4 class='likesubsectionHead' id='resources1'>  <a id='x1-13000'></a>Resources</h4>
+<!-- l. 218 --><p class='noindent'>
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-12002x1'>Usage of  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/LloydMax.ipynb'>LloydMax in VCF</a>.</li></ol>
+<li class='enumerate' id='x1-13002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/LloydMax.ipynb'>LloydMax in VCF</a>.</li></ol>
    
-   <h3 class='sectionHead' id='vector-quantization-applied-to-the-spatial-domain'><span class='titlemark'>7   </span> <a id='x1-130007'></a>Vector quantization applied to the spatial domain</h3>
-<!-- l. 180 --><p class='noindent'>Vector quantizers <span class='cite'>[<a href='#Xvruiz__vector_quantization'>7</a>]</span> input blocks<span class='footnote-mark'><a href='#fn11x0' id='fn11x0-bk'><sup class='textsuperscript'>11</sup></a></span><a id='x1-13001f11'></a>
+   <h3 class='sectionHead' id='vector-quantization-applied-to-the-spatial-domain'><span class='titlemark'>7   </span>   <a id='x1-140007'></a>Vector quantization applied to the spatial domain</h3>
+<!-- l. 227 --><p class='noindent'>Vector quantizers <span class='cite'>[<a href='#Xvruiz__vector_quantization'>9</a>]</span> input blocks<span class='footnote-mark'><a href='#fn12x0' id='fn12x0-bk'><sup class='textsuperscript'>12</sup></a></span><a id='x1-14001f12'></a>
 of samples and output a quantization index per block. For example, in most
-natural images, the spatial correlation <span class='cite'>[<a href='#Xvruiz__visual_redundancy'>8</a>]</span> generates that some blocks of
+natural images, the spatial correlation <span class='cite'>[<a href='#Xvruiz__visual_redundancy'>10</a>]</span> generates that some blocks of
 the image are similar to other blocks. If this is true, we can compute a set
 of centroids (blocks) and use them to represent the original blocks. As a
 result, we will obtain a matrix of quantization indexes that can be entropy
 coded.
-                                                                  
-
-                                                                  
-</p><!-- l. 192 --><p class='indent'>   Notice that VQ exploits the spatial correlation. For this reason,
+</p><!-- l. 239 --><p class='indent'>   Notice that VQ exploits the spatial correlation. For this reason,
 the encoding performance of a vector quantizer is usually superior
 compared to that of a scalar quantizer (the number of output quantization
-indexes<span class='footnote-mark'><a href='#fn12x0' id='fn12x0-bk'><sup class='textsuperscript'>12</sup></a></span><a id='x1-13003f12'></a>
+indexes<span class='footnote-mark'><a href='#fn13x0' id='fn13x0-bk'><sup class='textsuperscript'>13</sup></a></span><a id='x1-14003f13'></a>
 is smaller).
    
 </p>
-   <h4 class='likesubsectionHead' id='resources2'><a id='x1-14000'></a>Resources</h4>
-<!-- l. 199 --><p class='noindent'>
-     </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-14002x1'>Usage of  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/VQ.ipynb'>VQ</a> in VCF.
-     </li>
-<li class='enumerate' id='x1-14004x2'> <a href='https://scikit-learn.org/stable/auto_examples/cluster/plot_face_compress.html#sphx-glr-auto-examples-cluster-plot-face-compress-py'>Vector Quantization Example</a>.
-     </li>
-<li class='enumerate' id='x1-14006x3'> <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/gray_VQ.ipynb'>Vector Quantization (in the 2D domain) of a grayscale image</a>.
-     </li>
-<li class='enumerate' id='x1-14008x4'> <a href='https://github.com/droidadroit/LBG'>Image compression using LBG</a>.</li></ol>
-   
-   <h3 class='sectionHead' id='vector-quantization-applied-to-the-rgb-domain'><span class='titlemark'>8   </span> <a id='x1-150008'></a>Vector quantization applied to the <span class='mathjax-inline'>\(\text {RGB}\)</span> domain</h3>
-<!-- l. 215 --><p class='noindent'>SQ (Scalar Quantization) <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>4</a>, <a href='#Xsayood2017introduction'>9</a>]</span> would be an optimal solution only if the image
-colors are uniformly distributed within  <a href='https://en.wikipedia.org/wiki/RGB_color_model'>the RGB cube</a>. However, the typical color
-distribution in natural images is anything but uniform, with some regions of the color
-space being densely populated and many potentially used colors completely missing.
-In this case, depending on the quantization step size <span class='cite'>[<a href='#Xvruiz__signal_quantization'>5</a>]</span>, SQ could be suboptimal
-because the colors used may not be sampled with sufficient density, while at the same
-time the encoding system considers colors that do not appear in the image at
-all <span class='cite'>[<a href='#Xburger2016digital'>1</a>]</span>.
+   <h4 class='likesubsectionHead' id='resources2'>  <a id='x1-15000'></a>Resources</h4>
+<!-- l. 246 --><p class='noindent'>
                                                                   
 
                                                                   
-</p><!-- l. 229 --><p class='indent'>   On the other hand, VQ <span class='cite'>[<a href='#Xvruiz__vector_quantization'>7</a>, <a href='#Xsayood2017introduction'>9</a>]</span> applied to the color domain does not treat the
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-15002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/VQ.ipynb'>VQ</a> in VCF.
+     </li>
+<li class='enumerate' id='x1-15004x2'><a href='https://scikit-learn.org/stable/auto_examples/cluster/plot_face_compress.html#sphx-glr-auto-examples-cluster-plot-face-compress-py'>Vector Quantization Example</a>.
+     </li>
+<li class='enumerate' id='x1-15006x3'><a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/gray_VQ.ipynb'>Vector Quantization (in the 2D domain) of a grayscale image</a>.
+     </li>
+<li class='enumerate' id='x1-15008x4'><a href='https://github.com/droidadroit/LBG'>Image compression using LBG</a>.</li></ol>
+   
+   <h3 class='sectionHead' id='vector-quantization-applied-to-the-rgb-domain'><span class='titlemark'>8   </span>   <a id='x1-160008'></a>Vector quantization applied to the <span class='mathjax-inline'>\(\text {RGB}\)</span> domain</h3>
+<!-- l. 262 --><p class='noindent'>SQ (Scalar Quantization) <span class='cite'>[<a href='#Xvruiz__scalar_quantization'>6</a>, <a href='#Xsayood2017introduction'>11</a>]</span> would be an optimal solution only if the image
+colors are uniformly distributed within <a href='https://en.wikipedia.org/wiki/RGB_color_model'>the RGB cube</a>. However, the typical color
+distribution in natural images is anything but uniform, with some regions of the color
+space being densely populated and many potentially used colors completely missing.
+In this case, depending on the quantization step size <span class='cite'>[<a href='#Xvruiz__signal_quantization'>7</a>]</span>, SQ could be suboptimal
+because the colors used may not be sampled with sufficient density, while at the same
+time the encoding system considers colors that do not appear in the image at
+all <span class='cite'>[<a href='#Xburger2016digital'>2</a>]</span>.
+</p><!-- l. 276 --><p class='indent'>   On the other hand, VQ <span class='cite'>[<a href='#Xvruiz__vector_quantization'>9</a>, <a href='#Xsayood2017introduction'>11</a>]</span> applied to the color domain does not treat the
 individual <span class='mathjax-inline'>\(\text {RGB}\)</span> components separately as does scalar quantization, but each color vector
 used <span class='mathjax-inline'>\({\mathbf C}_i = (\text {R}_i, \text {G}_i, \text {B}_i )\)</span> in the image is treated as a minimum structure. VQ determines a code-book of <span class='mathjax-inline'>\(K\)</span>
 code-vectors (centroids) that minimizes the distortion between the original image and
@@ -197,85 +227,98 @@ the reconstructed one. Notice that the code-book must be known by the decoder to
 find a reconstruction.
    
 </p>
-   <h4 class='likesubsectionHead' id='resources3'><a id='x1-16000'></a>Resources</h4>
-<!-- l. 240 --><p class='noindent'>
+   <h4 class='likesubsectionHead' id='resources3'>  <a id='x1-17000'></a>Resources</h4>
+<!-- l. 287 --><p class='noindent'>
+                                                                  
+
+                                                                  
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-16002x1'> <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/spatial_color_VQ.ipynb'>Vector Quantization (in the 2D domain) of a color (RGB) image</a>.
+<li class='enumerate' id='x1-17002x1'><a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/spatial_color_VQ.ipynb'>Vector Quantization (in the 2D domain) of a color (RGB) image</a>.
      </li>
-<li class='enumerate' id='x1-16004x2'> <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/src/color-VQ.py'><span class='ectt-1000'>color_VQ.py</span></a> in VCF.</li></ol>
+<li class='enumerate' id='x1-17004x2'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/src/color-VQ.py'><span class='ectt-1000'>color_VQ.py</span></a> in VCF.</li></ol>
    
-   <h3 class='sectionHead' id='increasing-the-snr'><span class='titlemark'>9   </span> <a id='x1-170009'></a>Increasing the SNR</h3>
-<!-- l. 252 --><p class='noindent'>Quantizers generate quantization noise, which can be modeled as flat-spectrum
+   <h3 class='sectionHead' id='increasing-the-snr'><span class='titlemark'>9   </span>   <a id='x1-180009'></a>Increasing the SNR</h3>
+<!-- l. 299 --><p class='noindent'>Quantizers generate quantization noise, which can be modeled as flat-spectrum
 zero-mean uniform noise. On the contrary, most of the energy of natural images is
 concentrated in the low frequencies. Consequently, when an image is quantized, the
 <a href='https://en.wikipedia.org/wiki/Signal-to-noise_ratio'>SNR</a> is higher in the low frequencies than in the high frequencies, which means that
 if the quantized image is low-pass filtered, the overall SNR should increase (the filter
 will remove the high frequencies that basically are generated by the quantization
 noise).
-</p><!-- l. 262 --><p class='indent'>   Currently, VCF includes (when decoding) the modules  <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/gaussian_blur.ipynb'>gaussian_blur.ipynb</a> <span class='cite'>[<span class='ecbx-1000'>?</span>]</span>,
-<a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/NLM.ipynb'>NLM.ipynb</a> <span class='cite'>[<span class='ecbx-1000'>?</span>]</span>, and  <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/BM3D.ipynb'>BM3D.py</a> <span class='cite'>[<a href='#Xdabov2007image'>2</a>]</span>.
+</p><!-- l. 309 --><p class='indent'>   Currently, VCF includes (when decoding) the modules <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/gaussian_blur.ipynb'>gaussian_blur.ipynb</a> <span class='cite'>[<a href='#Xgonzalez1992digital'>4</a>]</span>,
+<a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/NLM.ipynb'>NLM.ipynb</a> <span class='cite'>[<a href='#Xbuades2005non'>1</a>]</span>, and <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization/blob/main/docs/BM3D.ipynb'>BM3D.py</a> <span class='cite'>[<a href='#Xdabov2007image'>3</a>]</span>.
    
 </p>
-   <h3 class='sectionHead' id='references'><span class='titlemark'>10   </span> <a id='x1-1800010'></a>References</h3>
+   <h3 class='sectionHead' id='references'><span class='titlemark'>10   </span>   <a id='x1-1900010'></a>References</h3>
+    <section class='thebibliography' role='doc-bibliography'><dl><dt>
+  [1]</dt><dd><a id='Xbuades2005non'></a>Antoni  Buades,  Bartomeu  Coll,  and  Jean-Michel  Morel.    A  non-local
+    algorithm  for  image  denoising.   In  <span class='ecti-1000'>IEEE Computer Society Conference
+    on Computer Vision and Pattern Recognition (CVPR)</span>, volume 2, pages
+    60–65. IEEE, 2005.
+    </dd><dt>
+  [2]</dt><dd><a id='Xburger2016digital'></a>W. Burger and M.J. Burge.   <a href='https://educons.edu.rs/wp-content/uploads/2020/05/2016-Digital-Image-Processing.pdf'><span class='ecti-1000'>Digital Image Processing: An Algorithmic
+    Introduction Using Java</span></a>. Springer, 2016.
+    </dd><dt>
+  [3]</dt><dd><a id='Xdabov2007image'></a>Kostadin   Dabov,   Alessandro   Foi,   Vladimir   Katkovnik,   and   Karen
+    Egiazarian. Image denoising by sparse 3-d transform-domain collaborative
+    filtering. <span class='ecti-1000'>IEEE Transactions on image processing</span>, 16(8):2080–2095, 2007.
                                                                   
 
                                                                   
-   <div class='thebibliography'>
-   <p class='bibitem'><span class='biblabel'>
- [1]<span class='bibsp'>   </span></span><a id='Xburger2016digital'></a>W. Burger and M.J. Burge.  <a href='https://educons.edu.rs/wp-content/uploads/2020/05/2016-Digital-Image-Processing.pdf'><span class='ecti-1000'>Digital Image Processing: An Algorithmic
-   Introduction Using Java</span></a>. Springer, 2016.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [2]<span class='bibsp'>   </span></span><a id='Xdabov2007image'></a>Kostadin  Dabov,  Alessandro  Foi,  Vladimir  Katkovnik,  and  Karen
-   Egiazarian.  Image denoising by sparse 3-d transform-domain collaborative
-   filtering. <span class='ecti-1000'>IEEE Transactions on image processing</span>, 16(8):2080–2095, 2007.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [3]<span class='bibsp'>   </span></span><a id='Xvruiz__information_theory'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/information_theory'>Information Theory</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [4]<span class='bibsp'>   </span></span><a id='Xvruiz__scalar_quantization'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/scalar_quantization'>Scalar Quantization</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [5]<span class='bibsp'>   </span></span><a id='Xvruiz__signal_quantization'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/signal_quantization'>Signal Quantization</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [6]<span class='bibsp'>   </span></span><a id='Xvruiz__trellis_quantization'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/trellis_coding_quantization'>Trellis Coding Quantization</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [7]<span class='bibsp'>   </span></span><a id='Xvruiz__vector_quantization'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization'>Vector Quantization</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [8]<span class='bibsp'>   </span></span><a id='Xvruiz__visual_redundancy'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/visual_redundancy'>Visual Redundancy</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [9]<span class='bibsp'>   </span></span><a id='Xsayood2017introduction'></a>K. Sayood.     <a href='http://rahilshaikh.weebly.com/uploads/1/1/6/3/11635894/data_compression.pdf'><span class='ecti-1000'>Introduction  to  Data  Compression</span></a>   <a href='https://people.cs.nctu.edu.tw/~cmliu/Courses/Compression/'><span class='ecti-1000'>(Slides)</span></a>.   Morgan
-   Kaufmann, 2017.
-</p>
-   </div>
-                                                                  
-
-                                                                  
-   <div class='footnotes'><a id='x1-2002x1'></a>
-<!-- l. 26 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>Dequantization does not exist.</span></p><a id='x1-4002x3'></a>
-<!-- l. 51 --><p class='indent'>     <span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>If the signal has more than 1 dimension, the process is exactly the same, but we don’t speak
-of intervals, but regions, for example, in the 2D case.</span></p><a id='x1-6002x4.1'></a>
-<!-- l. 72 --><p class='indent'>     <span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>For example, a color image has 3 dimensions: height, width, and depth.</span></p><a id='x1-7002x4.2'></a>
-<!-- l. 85 --><p class='indent'>     <span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>Notice that, in an uniform quantizer, the distance between all the decision levels is also
-</span><span class='mathjax-inline'>\(\Delta \)</span><span class='ecrm-0800'>.</span></p><a id='x1-8002x4.3'></a>
-<!-- l. 107 --><p class='indent'>     <span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>Notice that, in the case of the quantizer depends on the characteristics of the signal but they
-are known </span><span class='ecti-0800'>a priori</span><span class='ecrm-0800'>, it should be considered static.</span></p><a id='x1-9002x5'></a>
-<!-- l. 122 --><p class='indent'>     <span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>... and negative integers are represented using two’s complement ...</span></p><a id='x1-9004x5'></a>
-<!-- l. 133 --><p class='indent'>     <span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>The electronic noise has 0 arithmetic mean and a flat spectrum.</span></p><a id='x1-9006x5'></a>
-<!-- l. 137 --><p class='indent'>     <span class='footnote-mark'><a href='#fn8x0-bk' id='fn8x0'><sup class='textsuperscript'>8</sup></a></span><span class='ecrm-0800'>Which also has 0 average and a flat spectrum</span></p><a id='x1-9008x5'></a>
-<!-- l. 141 --><p class='indent'>     <span class='footnote-mark'><a href='#fn9x0-bk' id='fn9x0'><sup class='textsuperscript'>9</sup></a></span><span class='ecrm-0800'>Obviously, if the electronic noise is perceived as a source of distortion comparable to the
-quantization noise.</span></p><a id='x1-11002x6'></a>
-<!-- l. 166 --><p class='indent'>     <span class='footnote-mark'><a href='#fn10x0-bk' id='fn10x0'><sup class='textsuperscript'>10</sup></a></span><span class='ecrm-0800'>Remember that quantization is a irreversible process and therefore, the original signal is
-never restored (except if </span><span class='mathjax-inline'>\(\Delta =1\) </span><span class='ecrm-0800'>and we are using digital quantization).</span></p><a id='x1-13002x7'></a>
-<!-- l. 183 --><p class='indent'>     <span class='footnote-mark'><a href='#fn11x0-bk' id='fn11x0'><sup class='textsuperscript'>11</sup></a></span><span class='ecrm-0800'>If we are removing spatial redundancy, the blocks are usually squared tiles of pixels. If
+    </dd><dt>
+  [4]</dt><dd><a id='Xgonzalez1992digital'></a>R.C. Gonzalez and R.E. Woods. <span class='ecti-1000'>Digital Image Processing</span>. Addison Wesley,
+    1992.
+    </dd><dt>
+  [5]</dt><dd><a id='Xvruiz__information_theory'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/information_theory'>Information Theory</a>.
+    </dd><dt>
+  [6]</dt><dd><a id='Xvruiz__scalar_quantization'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/scalar_quantization'>Scalar Quantization</a>.
+    </dd><dt>
+  [7]</dt><dd><a id='Xvruiz__signal_quantization'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/signal_quantization'>Signal Quantization</a>.
+    </dd><dt>
+  [8]</dt><dd><a id='Xvruiz__trellis_quantization'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/trellis_coding_quantization'>Trellis Coding Quantization</a>.
+    </dd><dt>
+  [9]</dt><dd><a id='Xvruiz__vector_quantization'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/vector_quantization'>Vector Quantization</a>.
+    </dd><dt>
+ [10]</dt><dd><a id='Xvruiz__visual_redundancy'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/visual_redundancy'>Visual Redundancy</a>.
+    </dd><dt>
+ [11]</dt><dd><a id='Xsayood2017introduction'></a>K. Sayood.     <a href='http://rahilshaikh.weebly.com/uploads/1/1/6/3/11635894/data_compression.pdf'><span class='ecti-1000'>Introduction  to  Data  Compression</span></a>  <a href='https://people.cs.nctu.edu.tw/~cmliu/Courses/Compression/'><span class='ecti-1000'>(Slides)</span></a>.     Morgan
+    Kaufmann, 2017.
+    </dd></dl></section>
+   <div class='footnotes'>     <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 26 --><p class='noindent'><a id='x1-2002x1'></a><span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>Dequantization does not exist.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 51 --><p class='noindent'><a id='x1-4002x3'></a><span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>If the signal has more than 1 dimension, the process is exactly the same, but we don’t speak of
+intervals, but regions, for example, in the 2D case.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 72 --><p class='noindent'><a id='x1-6002x4.1'></a><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>For example, a color image has 3 dimensions: height, width, and depth.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 85 --><p class='noindent'><a id='x1-7002x4.2'></a><span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>Notice that, in an uniform quantizer, the distance between all the decision levels is also
+</span><span class='mathjax-inline'>\(\Delta \)</span><span class='ecrm-0800'>.</span></p></aside> 
+    <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 107 --><p class='noindent'><a id='x1-8002x4.3'></a><span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>Notice that, in the case of the quantizer depends on the characteristics of the signal but they are
+known </span><span class='ecti-0800'>a priori</span><span class='ecrm-0800'>, it should be considered static.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 122 --><p class='noindent'><a id='x1-9002x5'></a><span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>... and negative integers are represented using two’s complement ...</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 133 --><p class='noindent'><a id='x1-9004x5'></a><span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>The electronic noise has 0 arithmetic mean and a flat spectrum.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 137 --><p class='noindent'><a id='x1-9006x5'></a><span class='footnote-mark'><a href='#fn8x0-bk' id='fn8x0'><sup class='textsuperscript'>8</sup></a></span><span class='ecrm-0800'>Which also has 0 average and a flat spectrum</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 141 --><p class='noindent'><a id='x1-9008x5'></a><span class='footnote-mark'><a href='#fn9x0-bk' id='fn9x0'><sup class='textsuperscript'>9</sup></a></span><span class='ecrm-0800'>Obviously, if the electronic noise is perceived as a source of distortion comparable to the
+quantization noise.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 165 --><p class='noindent'><a id='x1-10004x5.1'></a><span class='footnote-mark'><a href='#fn10x0-bk' id='fn10x0'><sup class='textsuperscript'>10</sup></a></span><span class='ecrm-0800'>The same idea of the centroids of the Lloyd-Max quantizer (see below), but without changing
+the decision levels nor sending the centroids.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 213 --><p class='noindent'><a id='x1-12002x6'></a><span class='footnote-mark'><a href='#fn11x0-bk' id='fn11x0'><sup class='textsuperscript'>11</sup></a></span><span class='ecrm-0800'>Remember that quantization is a irreversible process and therefore, the original signal is never
+restored (except if </span><span class='mathjax-inline'>\(\Delta =1\) </span><span class='ecrm-0800'>and we are using digital quantization).</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 230 --><p class='noindent'><a id='x1-14002x7'></a><span class='footnote-mark'><a href='#fn12x0-bk' id='fn12x0'><sup class='textsuperscript'>12</sup></a></span><span class='ecrm-0800'>If we are removing spatial redundancy, the blocks are usually squared tiles of pixels. If
 we remove color redundancy, the blocks are multicomponent pixels, for example, RGB
-values.</span></p><a id='x1-13004x7'></a>
-<!-- l. 195 --><p class='indent'>     <span class='footnote-mark'><a href='#fn12x0-bk' id='fn12x0'><sup class='textsuperscript'>12</sup></a></span><span class='ecrm-0800'>Indexes of the centroids.</span></p>                                                                               </div>
+values.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 242 --><p class='noindent'><a id='x1-14004x7'></a><span class='footnote-mark'><a href='#fn13x0-bk' id='fn13x0'><sup class='textsuperscript'>13</sup></a></span><span class='ecrm-0800'>Indexes of the centroids.</span></p></aside> 
+                                                                                    </div>
  
 </body> 
 </html>

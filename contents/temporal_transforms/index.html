@@ -17,11 +17,11 @@
 
                                                                   
 
-<h2 class='titleHead'>Temporal Transforms</h2>
- <div class='author'> <a href='https://cms.ual.es/UAL/personas/persona.htm?id=515256515553484875'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>-  </span><a href='https://cms.ual.es/UAL/universidad/departamentos/informatica/index.htm'><span class='ecrm-1200'>Depto Informática</span></a> <span class='ecrm-1200'>-  </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
-<div class='date'><span class='ecrm-1200'>March 9, 2026</span></div>
+<h1 class='titleHead'>Temporal Transforms</h1>
+ <div class='author'><a href='https://cms.ual.es/UAL/personas/persona.htm?id=515256515553484875'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>- </span><a href='https://cms.ual.es/UAL/universidad/departamentos/informatica/index.htm'><span class='ecrm-1200'>Depto Informática</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
+<div class='date'><span class='ecrm-1200'>December 20, 2026</span></div>
    </div>
-   <h3 class='likesectionHead' id='contents'><a id='x1-1000'></a>Contents</h3>
+   <h3 class='likesectionHead' id='contents'> <a id='x1-1000'></a>Contents</h3>
    <div class='tableofcontents'>
    <span class='sectionToc'>1 <a href='#temporal-correlation' id='QQ2-1-2'>Temporal correlation</a></span>
 <br />   <span class='sectionToc'>2 <a href='#motion-compensation-mc' id='QQ2-1-3'>Motion Compensation (MC)</a></span>
@@ -29,12 +29,25 @@
 <br />   <span class='sectionToc'>4 <a href='#gofing' id='QQ2-1-5'>GOF-ing</a></span>
 <br />   <span class='sectionToc'>5 <a href='#blockbased-mc-and-ratedistortion-optimization-rdo' id='QQ2-1-6'>Block-based MC and Rate/Distortion Optimization (RDO)</a></span>
 <br />   <span class='sectionToc'>6 <a href='#frame-types' id='QQ2-1-7'>Frame types</a></span>
-<br />   <span class='sectionToc'>7 <a href='#resources' id='QQ2-1-8'>Resources</a></span>
-<br />   <span class='sectionToc'>8 <a href='#todo' id='QQ2-1-9'>To-Do</a></span>
-<br />   <span class='sectionToc'>9 <a href='#references' id='QQ2-1-10'>References</a></span>
+<br />   <span class='sectionToc'>7 <a href='#closedloop-prediction' id='QQ2-1-8'>Closed-loop prediction</a></span>
+<br />   <span class='sectionToc'>8 <a href='#coding-the-residues-with-an-image-codec' id='QQ2-1-9'>Coding the residues with an image codec</a></span>
+<br />   <span class='sectionToc'>9 <a href='#hierarchical-motion-estimation' id='QQ2-1-10'>Hierarchical motion estimation</a></span>
+<br />   <span class='sectionToc'>10 <a href='#subpixel-accuracy' id='QQ2-1-11'>Sub-pixel accuracy</a></span>
+<br />   <span class='sectionToc'>11 <a href='#coding-the-motion-vectors' id='QQ2-1-12'>Coding the motion vectors</a></span>
+<br />   <span class='sectionToc'>12 <a href='#rateconstrained-motion-estimation' id='QQ2-1-13'>Rate-constrained motion estimation</a></span>
+<br />   <span class='sectionToc'>13 <a href='#iblocks-in-the-pframes' id='QQ2-1-14'>I-blocks in the P-frames</a></span>
+<br />   <span class='sectionToc'>14 <a href='#why-not-skipped-blocks' id='QQ2-1-15'>Why not skipped blocks?</a></span>
+<br />   <span class='sectionToc'>15 <a href='#the-quality-of-the-iframes' id='QQ2-1-16'>The quality of the I-frames</a></span>
+<br />   <span class='sectionToc'>16 <a href='#results-of-the-ipp-prototype' id='QQ2-1-17'>Results of the IPP... prototype</a></span>
+<br />   <span class='sectionToc'>17 <a href='#resources' id='QQ2-1-18'>Resources</a></span>
+<br />   <span class='sectionToc'>18 <a href='#todo' id='QQ2-1-19'>To-Do</a></span>
+<br />   <span class='sectionToc'>19 <a href='#references' id='QQ2-1-20'>References</a></span>
    </div>
    
-   <h3 class='sectionHead' id='temporal-correlation'><span class='titlemark'>1   </span> <a id='x1-20001'></a>Temporal correlation</h3>
+   <h3 class='sectionHead' id='temporal-correlation'><span class='titlemark'>1   </span>   <a id='x1-20001'></a>Temporal correlation</h3>
+                                                                  
+
+                                                                  
 <!-- l. 15 --><p class='noindent'>In general, neighbor <span class='ecti-1000'>frames </span>(or images) in (video) <span class='ecti-1000'>sequences </span>exhibit a high temporal
 correlation degree that can be exploited to improve significantly the RD
 curves. This correlation produces a temporal redundancy that can be removed
@@ -46,12 +59,9 @@ frames<span class='footnote-mark'><a href='#fn1x0' id='fn1x0-bk'><sup class='tex
 and outputs at least one <span class='ecti-1000'>residual </span>(frame) in which the residual pixels have a higher
 dynamic range but, in general, also a high energy concentration.
    
-                                                                  
-
-                                                                  
 </p>
-   <h3 class='sectionHead' id='motion-compensation-mc'><span class='titlemark'>2   </span> <a id='x1-30002'></a>Motion Compensation (MC)</h3>
-<!-- l. 34 --><p class='noindent'>Most video coding standards use  <a href='https://en.wikipedia.org/wiki/Motion_compensation'>Motion Compensation (MC)</a> to generate the residual
+   <h3 class='sectionHead' id='motion-compensation-mc'><span class='titlemark'>2   </span>   <a id='x1-30002'></a>Motion Compensation (MC)</h3>
+<!-- l. 34 --><p class='noindent'>Most video coding standards use <a href='https://en.wikipedia.org/wiki/Motion_compensation'>Motion Compensation (MC)</a> to generate the residual
 frames <span class='cite'>[<a href='#Xvruiz__MC'>3</a>]</span>. MC exploits the temporal correlation and reduces the entropy of the
 residuals<span class='footnote-mark'><a href='#fn2x0' id='fn2x0-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x1-3001f2'></a>.
 Basically, MC consists in subtracting from each original frame a
@@ -62,7 +72,7 @@ residual frame is equal to the number of pixels in the compensated
 frame.<span class='footnote-mark'><a href='#fn4x0' id='fn4x0-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x1-3005f4'></a>
    
 </p>
-   <h3 class='sectionHead' id='motion-estimation-me'><span class='titlemark'>3   </span> <a id='x1-40003'></a>Motion Estimation (ME)</h3>
+   <h3 class='sectionHead' id='motion-estimation-me'><span class='titlemark'>3   </span>   <a id='x1-40003'></a>Motion Estimation (ME)</h3>
 <!-- l. 52 --><p class='noindent'>To compensate the motion we need first to
 estimate<span class='footnote-mark'><a href='#fn5x0' id='fn5x0-bk'><sup class='textsuperscript'>5</sup></a></span><a id='x1-4001f5'></a>
 it using Motion Estimation (ME) techniques <span class='cite'>[<a href='#Xvruiz__ME'>4</a>]</span>. Using the motion fields generated
@@ -75,7 +85,10 @@ to the decoder. This responds to the idea of “compress one, decompress
 many”.
    
 </p>
-   <h3 class='sectionHead' id='gofing'><span class='titlemark'>4   </span> <a id='x1-50004'></a>GOF-ing</h3>
+                                                                  
+
+                                                                  
+   <h3 class='sectionHead' id='gofing'><span class='titlemark'>4   </span>   <a id='x1-50004'></a>GOF-ing</h3>
 <!-- l. 70 --><p class='noindent'>The RD performance of ME/MC depends on the amount of temporal redundancy in the
 sequence. If such an amount is low, it can be more RD-efficient to interrupt the (ME/)MC
 process. The set of consecutive frames in which MC is active is usually known as a
@@ -88,14 +101,11 @@ it may be necessary to use a fixed GOP partition <span class='cite'>[<a href='#
 the option to the users to move fast forward or backward along the sequence, we need
 to set some given GOF size. Another reason to use a constant GOF size is to limit
 the propagation of decoding errors (for example, because in a streaming session we
-                                                                  
-
-                                                                  
 have not received some data). When a new GOF starts, the propagation of such
 errors vanishes.
    
 </p>
-   <h3 class='sectionHead' id='blockbased-mc-and-ratedistortion-optimization-rdo'><span class='titlemark'>5   </span> <a id='x1-60005'></a>Block-based MC and Rate/Distortion Optimization (RDO)</h3>
+   <h3 class='sectionHead' id='blockbased-mc-and-ratedistortion-optimization-rdo'><span class='titlemark'>5   </span>   <a id='x1-60005'></a>Block-based MC and Rate/Distortion Optimization (RDO)</h3>
 <!-- l. 90 --><p class='noindent'>The MC schemes used in most video coding standards compensate blocks of pixels <span class='cite'>[<a href='#Xvruiz__ME'>4</a>]</span>.
 In this context, depending on the block decision mode implemented in the RDO
 procedure<span class='footnote-mark'><a href='#fn8x0' id='fn8x0-bk'><sup class='textsuperscript'>8</sup></a></span><a id='x1-6001f8'></a>,
@@ -111,99 +121,363 @@ Motion Compensated Temporal Filtering <span class='cite'>[<a href='#Xvruiz__MCT
 B.
    
 </p>
-   <h3 class='sectionHead' id='frame-types'><span class='titlemark'>6   </span> <a id='x1-70006'></a>Frame types</h3>
+   <h3 class='sectionHead' id='frame-types'><span class='titlemark'>6   </span>   <a id='x1-70006'></a>Frame types</h3>
 <!-- l. 109 --><p class='noindent'>Depending on the type of blocks used in the frames, we have different types of
 frames: I, P, and B <span class='cite'>[<a href='#Xvruiz__MC'>3</a>]</span>. In a I-frame, all blocks are I-type. In a P frame, I-
 and P-type blocks can be found. In a B-frame all types of blocks can be
 used.
    
+                                                                  
+
+                                                                  
 </p>
-   <h3 class='sectionHead' id='resources'><span class='titlemark'>7   </span> <a id='x1-80007'></a>Resources</h3>
-<!-- l. 115 --><p class='noindent'>
-     </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-8002x1'> <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> in VCF.
-     </li>
-<li class='enumerate' id='x1-8004x2'> <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> in VCF.
-     </li>
-<li class='enumerate' id='x1-8006x3'> <a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_block_ME.ipynb'>Full search block-based ME (Motion Estimation)</a>.
-     </li>
-<li class='enumerate' id='x1-8008x4'> <a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_dense_ME.ipynb'>Full search dense (1x1) ME</a>.
-     </li>
-<li class='enumerate' id='x1-8010x5'> <a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/farneback_ME.ipynb'>Farnebäck’s motion estimation</a>.
-     </li>
-<li class='enumerate' id='x1-8012x6'> <a href='https://github.com/vicente-gonzalez-ruiz/motion_compensation/blob/master/introducing_IPPP.ipynb'>Introducing the Low-delay (IPP...) Mode</a>.
-     </li>
-<li class='enumerate' id='x1-8014x7'> <a href='https://github.com/Sistemas-Multimedia/MRVC'>Multi-Resolution Video Coding (MRVC)</a>.</li></ol>
+   <h3 class='sectionHead' id='closedloop-prediction'><span class='titlemark'>7   </span>   <a id='x1-80007'></a>Closed-loop prediction</h3>
+<!-- l. 117 --><p class='noindent'>In an IPP... codec, each P-frame is predicted from the previous one. However, if the
+quantization is lossy, the decoder does not have the original frames, but their
+reconstructions. If the encoder used the original frames as references (<span class='ecti-1000'>open-loop</span>
+prediction), the predictions of the encoder and of the decoder would be different, and
+the error would accumulate frame after frame until the next I-frame. This is called
+<span class='ecti-1000'>drift</span>.
+</p><!-- l. 125 --><p class='indent'>   To avoid it, the encoder includes a decoder and uses the reconstructed frames as
+references (<span class='ecti-1000'>closed-loop </span>prediction): </p><div class='mathjax-env mathjax-align'>\begin{align} e_i &amp;= s_i - \mathrm {MC}(\hat {s}_{i-1}, \mathbf {v}_i), \\ \hat {s}_i &amp;= \mathrm {MC}(\hat {s}_{i-1}, \mathbf {v}_i) + \hat {e}_i, \end{align}</div>
+<p><a id='x1-8001r1'></a>
+<!-- l. 131 --></p><p class='indent'>   where <span class='mathjax-inline'>\(s_i\)</span> is the <span class='mathjax-inline'>\(i\)</span>-th frame, <span class='mathjax-inline'>\(\hat {s}_i\)</span> its reconstruction, <span class='mathjax-inline'>\(\mathbf {v}_i\)</span> the motion vectors (MVs), <span class='mathjax-inline'>\(e_i\)</span> the
+residue and <span class='mathjax-inline'>\(\hat {e}_i\)</span> the dequantized residue. Therefore, <span class='mathjax-inline'>\(s_i-\hat {s}_i = e_i-\hat {e}_i\)</span>: the error of a frame is only the
+quantization error of its own residue, and it does not accumulate.
+</p><!-- l. 137 --><p class='indent'>   The following sections describe the techniques used in an experimental IPP...
+codec (a prototype) developed for VCF, that uses closed-loop prediction. In all of
+them, <span class='mathjax-inline'>\(q\)</span> is the quantization step size of the P-frames. The letters in parentheses are
+the names of the corresponding parameters of the prototype.
    
-   <h3 class='sectionHead' id='todo'><span class='titlemark'>8   </span> <a id='x1-90008'></a>To-Do</h3>
-<!-- l. 128 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='coding-the-residues-with-an-image-codec'><span class='titlemark'>8   </span>   <a id='x1-90008'></a>Coding the residues with an image codec</h3>
+<!-- l. 148 --><p class='noindent'>The 2D codecs of VCF input 8-bit images, but the residues are signed: for 8-bit
+frames, they are in <span class='mathjax-inline'>\([-255, 255]\)</span>. Two mappings are possible (<span class='ectt-1000'>-R</span>):
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-9002x1'>The module used in  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> should determine the block type
-     (I, P, or B) using the number of bits that actually the block requires after
+<li class='enumerate' id='x1-9002x1'><span class='ecbx-1000'>Offset</span>: <span class='mathjax-inline'>\(e+128\)</span>, clipped to <span class='mathjax-inline'>\([0, 255]\)</span>. The residues in <span class='mathjax-inline'>\([-128, 127]\)</span> are preserved, and the rest are
+     clipped.<span class='footnote-mark'><a href='#fn9x0' id='fn9x0-bk'><sup class='textsuperscript'>9</sup></a></span><a id='x1-9003f9'></a>
+     </li>
+<li class='enumerate' id='x1-9006x2'><span class='ecbx-1000'>Halve</span>: <span class='mathjax-inline'>\(\lfloor (e+255)/2\rfloor \)</span>. Nothing is clipped, but the least significant bit of the residue is
+     lost.</li></ol>
+<!-- l. 160 --><p class='indent'>   If the prediction is good, large residues are infrequent, and the first option (the
+default one) is usually preferable.
+   
+</p>
+                                                                  
+
+                                                                  
+   <h3 class='sectionHead' id='hierarchical-motion-estimation'><span class='titlemark'>9   </span>   <a id='x1-100009'></a>Hierarchical motion estimation</h3>
+<!-- l. 168 --><p class='noindent'>The <span class='ecti-1000'>full search </span>tests all the MVs of a search range (<span class='ectt-1000'>-S</span>) and selects, for each block
+(<span class='ectt-1000'>-M</span>), the one that minimizes the Sum of Absolute Differences (SAD). It finds the best
+prediction, but it is slow, and generates noisy motion fields: among several candidates
+with a similar SAD, the selection is almost random.
+</p><!-- l. 174 --><p class='indent'>   In the hierarchical (multiresolution)
+search<span class='footnote-mark'><a href='#fn10x0' id='fn10x0-bk'><sup class='textsuperscript'>10</sup></a></span><a id='x1-10001f10'></a>
+(<span class='ectt-1000'>-E</span>), the frames are decomposed in a pyramid:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-10004x1'>In the coarsest level, a full search is performed (with a search range that
+     is also smaller).
+     </li>
+<li class='enumerate' id='x1-10006x2'>In each finer level, each block inherits the MV of the block of the previous
+     level that contains it (multiplied by 2), and refines it in a window of <span class='mathjax-inline'>\(\pm 1\)</span> pixel.</li></ol>
+<!-- l. 185 --><p class='indent'>   The size of the blocks is the same in all the levels, so in the coarse ones the blocks
+cover larger areas of the scene. As neighbouring blocks share their coarse
+estimation, the motion fields are smoother. In our experiments (with the
+sequence <span class='ecti-1000'>mobile</span>), the hierarchical search was between 6 and 9 times faster
+than the full search, and with blocks of <span class='mathjax-inline'>\(8\times 8\)</span> pixels the number of different MVs
+decreased from 455 to 72. The prediction, on the other hand, can be slightly
+worse.
+   
+</p>
+   <h3 class='sectionHead' id='subpixel-accuracy'><span class='titlemark'>10   </span>   <a id='x1-1100010'></a>Sub-pixel accuracy</h3>
+<!-- l. 198 --><p class='noindent'>In general, the objects do not move an integer number of pixels between frames.
+With sub-pixel accuracy <span class='cite'>[<a href='#Xtimoner2000subpixel'>6</a>]</span> (<span class='ectt-1000'>-A</span>), the MVs are measured in units of <span class='mathjax-inline'>\(1/2^A\)</span> pixels, and the
+reference frame is interpolated at the fractional positions. The integer MV is refined
+with steps of <span class='mathjax-inline'>\(1/2\)</span>, <span class='mathjax-inline'>\(1/4\)</span>, ..., <span class='mathjax-inline'>\(1/2^A\)</span> pixels, testing the 8 neighbouring positions in each
+step.
+</p><!-- l. 206 --><p class='indent'>   The prototype uses a separable Lanczos-3 filter (6 taps per
+dimension).<span class='footnote-mark'><a href='#fn11x0' id='fn11x0-bk'><sup class='textsuperscript'>11</sup></a></span><a id='x1-11001f11'></a>
+The coefficients are integers, because the encoder and the decoder must generate
+exactly the same predictions.
+</p><!-- l. 212 --><p class='indent'>   Quarter-pixel accuracy (<span class='mathjax-inline'>\(A=2\)</span>) is one of the most effective techniques: it reduces the
+rate between 12% and 50%, depending on the video (see Section <a href='#results-of-the-ipp-prototype'>16<!-- tex4ht:ref: sec:IPP_results  --></a>). There are two
+reasons: the residues are smaller, and the interpolation also filters the quantization
+                                                                  
+
+                                                                  
+noise of the reference. The price is that the MVs are more expensive, which is
+important at low bit-rates.
+   
+</p>
+   <h3 class='sectionHead' id='coding-the-motion-vectors'><span class='titlemark'>11   </span>   <a id='x1-1200011'></a>Coding the motion vectors</h3>
+<!-- l. 224 --><p class='noindent'>The MVs are coded without loss. As neighbouring blocks usually have a similar motion, each MV
+is predicted<span class='footnote-mark'><a href='#fn12x0' id='fn12x0-bk'><sup class='textsuperscript'>12</sup></a></span><a id='x1-12001f12'></a>
+with the median (of each component) of the MVs of the left (<span class='mathjax-inline'>\(\mathbf {v}_L\)</span>), top (<span class='mathjax-inline'>\(\mathbf {v}_T\)</span>) and top-right (<span class='mathjax-inline'>\(\mathbf {v}_{TR}\)</span>)
+blocks, which the decoder already knows, and only the difference is coded (<span class='ectt-1000'>-V</span>), using
+an adaptive arithmetic coder: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mathbf {d} = \mathbf {v} - \mathrm {median}(\mathbf {v}_L, \mathbf {v}_T, \mathbf {v}_{TR}). \end{equation}</div>
+<p><a id='x1-12003r2'></a>
+<!-- l. 236 --></p><p class='indent'>   Notice that this only works if the motion field is smooth. With the noisy fields of
+the full search, the difference between two noisy MVs can have more entropy than the
+MVs, and the prediction can increase the rate. Therefore, the motion estimation and
+the coding of the MVs should be designed together.
+   
+</p>
+   <h3 class='sectionHead' id='rateconstrained-motion-estimation'><span class='titlemark'>12   </span>   <a id='x1-1300012'></a>Rate-constrained motion estimation</h3>
+<!-- l. 247 --><p class='noindent'>The MV with the smallest SAD is not necessarily the best one from a RD
+perspective, because its cost in bits can be higher than the bits saved in the residue.
+Using Lagrangian optimization <span class='cite'>[<a href='#Xsullivan1998rate'>5</a>]</span> (<span class='ectt-1000'>-K</span>), each block selects the MV that minimizes
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} J = \mathrm {SAD}(\mathbf {v}) + \lambda R(\mathbf {d}), \qquad \lambda = Kq, \end{equation}</div>
+<p><a id='x1-13001r3'></a>
+<!-- l. 256 --></p><p class='indent'>   where <span class='mathjax-inline'>\(R(\mathbf {d})\)</span> is an estimation of the number of bits of the difference between the MV and its
+prediction.<span class='footnote-mark'><a href='#fn13x0' id='fn13x0-bk'><sup class='textsuperscript'>13</sup></a></span><a id='x1-13002f13'></a>
+Notice that:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-13005x1'><span class='mathjax-inline'>\(\lambda \)</span> grows with <span class='mathjax-inline'>\(q\)</span>: at low bit-rates, the bits are more valuable, and the motion
+     fields must be cheaper (smoother).
+     </li>
+<li class='enumerate' id='x1-13007x2'>Among  several  candidates  with  a  similar  SAD,  the  MV  closest  to  its
+     prediction is selected, which makes the prediction of the MVs effective.
+     </li>
+                                                                  
+
+                                                                  
+<li class='enumerate' id='x1-13009x3'>Only the encoder is modified. The decoder does not know how the MVs
+     were selected.
+     </li>
+<li class='enumerate' id='x1-13011x4'>The prediction of a MV depends on the MVs selected for its neighbours.
+     The blocks can still be processed in parallel by <span class='ecti-1000'>wavefronts</span>: the blocks with
+     the same <span class='mathjax-inline'>\(c+2r\)</span>, where <span class='mathjax-inline'>\(r\)</span> and <span class='mathjax-inline'>\(c\)</span> are the row and the column of the block.</li></ol>
+<!-- l. 273 --><p class='indent'>   The gain is larger when the MVs are an important part of the code-stream: with
+small blocks, and at low bit-rates. With <span class='mathjax-inline'>\(K=0.5\)</span>, the rate decreases between 3% and 22%
+with blocks of <span class='mathjax-inline'>\(16\times 16\)</span>, and between 15% and 42% with blocks of <span class='mathjax-inline'>\(8\times 8\)</span>.
+   
+</p>
+   <h3 class='sectionHead' id='iblocks-in-the-pframes'><span class='titlemark'>13   </span>   <a id='x1-1400013'></a>I-blocks in the P-frames</h3>
+<!-- l. 283 --><p class='noindent'>When the motion compensation fails (uncovered areas, new objects, scene changes,
+...), it can be better to code the block without prediction (<span class='ectt-1000'>-I</span>). The encoder selects an
+I-block if </p><div class='mathjax-env mathjax-equation'>\begin{equation} D_I + \lambda R_I &lt; D_P + \lambda (R_P + R(\mathbf {d})), \qquad \lambda = cq^2, \end{equation}</div>
+<p><a id='x1-14001r4'></a>
+<!-- l. 290 --></p><p class='indent'>   where <span class='mathjax-inline'>\(D\)</span> and <span class='mathjax-inline'>\(R\)</span> are the squared error and the number of
+bits of the block with each type, and <span class='mathjax-inline'>\(c\)</span> is the value of the
+parameter.<span class='footnote-mark'><a href='#fn14x0' id='fn14x0-bk'><sup class='textsuperscript'>14</sup></a></span><a id='x1-14002f14'></a>
+The prototype estimates both values with a <span class='mathjax-inline'>\(8\times 8\)</span>-DCT, a deadzone quantizer and
+Exp-Golomb codes. A flag per block signals the type.
+</p><!-- l. 298 --><p class='indent'>   In the videos tested, which have no scene changes, the gain is small (3% in the
+best case) and there can be losses. A possible reason is that the decision only
+considers the current frame, and not that the quality of the block also affects the
+prediction of the next frames. On the contrary, in a sequence of 10 frames created by
+joining two different videos (a very favourable case, with a scene change inside a
+GOF), the rate decreased by 50%.
+   
+</p>
+   <h3 class='sectionHead' id='why-not-skipped-blocks'><span class='titlemark'>14   </span>   <a id='x1-1500014'></a>Why not skipped blocks?</h3>
+<!-- l. 311 --><p class='noindent'>In a skipped (S) block, neither the MV nor the residue are coded: the decoder uses
+the predicted MV and a null residue. In the standards, where the code-stream is
+organized by blocks, a skipped block saves all the syntax elements of the
+block.
+                                                                  
+
+                                                                  
+</p><!-- l. 316 --><p class='indent'>   In VCF, the situation is different, because the residue of the frame is
+coded as an image: the quantization indexes of all the blocks are reordered
+in subbands and coded together. A block whose residue is quantized to 0
+is already almost free, because an adaptive entropy codec with contexts
+needs a very small fraction of a bit for a 0 surrounded by zeros. The same
+happens with the MVs that match their predictions, while signaling the skipped
+blocks has a cost. We tested them with the sequence <span class='ecti-1000'>mobile</span>: with blocks of <span class='mathjax-inline'>\(16\times 16\)</span>,
+the rate increased between 0.4% and 0.8%, and with blocks of <span class='mathjax-inline'>\(8\times 8\)</span>, the best
+result was a decrease of 1.8%. As the encoder was also slower, they were
+removed.<span class='footnote-mark'><a href='#fn15x0' id='fn15x0-bk'><sup class='textsuperscript'>15</sup></a></span><a id='x1-15001f15'></a>
+</p><!-- l. 329 --><p class='indent'>   This is a general lesson: the efficiency of a coding tool depends on the rest of the
+codec.
+   
+</p>
+   <h3 class='sectionHead' id='the-quality-of-the-iframes'><span class='titlemark'>15   </span>   <a id='x1-1600015'></a>The quality of the I-frames</h3>
+<!-- l. 337 --><p class='noindent'>In an IPP... scheme, all the P-frames of a GOF depend on its I-frame, directly (the
+first one) or through the previous P-frames (the rest). Where the residue is quantized
+to 0, a P-frame is a displaced copy of the previous one, with its quality. Therefore,
+the bits spent in the I-frame also benefit, in part, the rest of the frames of the GOF,
+and the I-frames should be quantized with a smaller step size than the P-frames (<span class='ectt-1000'>-Q</span>):
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} q_I = \max (8, Qq), \qquad 0 &lt; Q \leq 1. \end{equation}</div>
+<p><a id='x1-16001r5'></a>
+<!-- l. 347 --></p><p class='indent'>   The minimum of 8 is a limitation of the 2D codecs of VCF, whose quantization
+indexes have 8 bits (if <span class='mathjax-inline'>\(q&lt;8\)</span>, <span class='mathjax-inline'>\(q_I=q\)</span>).
+</p><!-- l. 350 --><p class='indent'>   With <span class='mathjax-inline'>\(Q=0.5\)</span> and GOFs of 16 frames, the rate decreases between 11% and 20% for the
+same RMSE at medium and low bit-rates. The drawback is that the quality is less
+uniform along the GOF.
+</p><!-- l. 354 --><p class='indent'>   For the same reason, the reconstruction <a href='https://sistemas-multimedia.github.io/contents/quantization/'>offset</a> of the deadzone quantizer (<span class='ectt-1000'>-Y </span>in
+the I-frames and <span class='ectt-1000'>-Z </span>in the P-frames) is especially important in the I-frames, where
+almost all its gain comes from.
+   
+</p>
+   <h3 class='sectionHead' id='results-of-the-ipp-prototype'><span class='titlemark'>16   </span>   <a id='x1-1700016'></a>Results of the IPP... prototype</h3>
+<!-- l. 366 --><p class='noindent'>The following table shows the average change of the rate for the same distortion
+(RMSE)<span class='footnote-mark'><a href='#fn16x0' id='fn16x0-bk'><sup class='textsuperscript'>16</sup></a></span><a id='x1-17001f16'></a>
+when each technique is added to the previous ones (negative is better), in
+the first 32 frames of four videos, with GOFs of 16 frames and blocks of
+<span class='mathjax-inline'>\(16\times 16\)</span>.
+</p>
+                                                                  
+
+                                                                  
+<div class='center'>
+<!-- l. 372 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /><col id='TBL-2-5' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-1-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Technique                            </span></td><td class='td11' id='TBL-2-1-2' style='white-space:normal; text-align:right;'> <span class='ecti-0800'>mobile  </span></td><td class='td11' id='TBL-2-1-3' style='white-space:normal; text-align:right;'> <span class='ecti-0800'>coastguard  </span></td><td class='td11' id='TBL-2-1-4' style='white-space:normal; text-align:right;'> <span class='ecti-0800'>container  </span></td><td class='td11' id='TBL-2-1-5' style='white-space:normal; text-align:right;'>  <span class='ecti-0800'>stockholm  </span></td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-2-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Hierarchical ME (</span><span class='ectt-0800'>-E 2</span><span class='ecrm-0800'>)            </span></td><td class='td11' id='TBL-2-2-2' style='white-space:normal; text-align:right;'>  <span class='ecrm-0800'>+0.7%  </span></td><td class='td11' id='TBL-2-2-3' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>+2.7%  </span></td><td class='td11' id='TBL-2-2-4' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>-3.8%  </span></td><td class='td11' id='TBL-2-2-5' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>+0.3%  </span></td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-3-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Quarter-pixel (</span><span class='ectt-0800'>-A 2</span><span class='ecrm-0800'>)                </span></td><td class='td11' id='TBL-2-3-2' style='white-space:normal; text-align:right;'> <span class='ecrm-0800'>-49.6%  </span></td><td class='td11' id='TBL-2-3-3' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>-11.6%  </span></td><td class='td11' id='TBL-2-3-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-22.8%  </span></td><td class='td11' id='TBL-2-3-5' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-24.8%  </span></td>
+</tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-4-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>SCAAC (</span><span class='ectt-0800'>-c SCAAC</span><span class='ecrm-0800'>)                 </span></td><td class='td11' id='TBL-2-4-2' style='white-space:normal; text-align:right;'> <span class='ecrm-0800'>-41.4%  </span></td><td class='td11' id='TBL-2-4-3' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>-44.1%  </span></td><td class='td11' id='TBL-2-4-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-42.2%  </span></td><td class='td11' id='TBL-2-4-5' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-44.1%  </span></td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-5-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Rate-constrained ME (</span><span class='ectt-0800'>-K 0.5</span><span class='ecrm-0800'>)  </span></td><td class='td11' id='TBL-2-5-2' style='white-space:normal; text-align:right;'>  <span class='ecrm-0800'>-3.2%  </span></td><td class='td11' id='TBL-2-5-3' style='white-space:normal; text-align:right;'>      <span class='ecrm-0800'>-6.2%  </span></td><td class='td11' id='TBL-2-5-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-17.6%  </span></td><td class='td11' id='TBL-2-5-5' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-22.4%  </span></td>
+</tr><tr id='TBL-2-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-6-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>I-blocks (</span><span class='ectt-0800'>-I 1</span><span class='ecrm-0800'>)                       </span></td><td class='td11' id='TBL-2-6-2' style='white-space:normal; text-align:right;'>  <span class='ecrm-0800'>-0.4%  </span></td><td class='td11' id='TBL-2-6-3' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>+1.4%  </span></td><td class='td11' id='TBL-2-6-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>+4.1%  </span></td><td class='td11' id='TBL-2-6-5' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>-2.8%  </span></td>
+</tr><tr id='TBL-2-7-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-7-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Better I-frames (</span><span class='ectt-0800'>-Q 0.5</span><span class='ecrm-0800'>)          </span></td><td class='td11' id='TBL-2-7-2' style='white-space:normal; text-align:right;'> <span class='ecrm-0800'>-13.9%  </span></td><td class='td11' id='TBL-2-7-3' style='white-space:normal; text-align:right;'>     <span class='ecrm-0800'>-11.1%  </span></td><td class='td11' id='TBL-2-7-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-19.6%  </span></td><td class='td11' id='TBL-2-7-5' style='white-space:normal; text-align:right;'> <span class='ecrm-0800'>not tested  </span></td>
+</tr><tr id='TBL-2-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-8-1' style='white-space:normal; text-align:left;'> <span class='ecrm-0800'>Offsets (</span><span class='ectt-0800'>-Y 0.45 -Z 0.2</span><span class='ecrm-0800'>)         </span></td><td class='td11' id='TBL-2-8-2' style='white-space:normal; text-align:right;'>  <span class='ecrm-0800'>-9.2%  </span></td><td class='td11' id='TBL-2-8-3' style='white-space:normal; text-align:right;'>      <span class='ecrm-0800'>-3.1%  </span></td><td class='td11' id='TBL-2-8-4' style='white-space:normal; text-align:right;'>    <span class='ecrm-0800'>-13.3%  </span></td><td class='td11' id='TBL-2-8-5' style='white-space:normal; text-align:right;'> <span class='ecrm-0800'>not tested  </span></td>
+</tr></table>                                          </div></div>
+<!-- l. 387 --><p class='indent'>   The first row is compared with the full search, with integer MVs coded with the
+median prediction. The first five rows use <span class='mathjax-inline'>\(q\)</span> from 8 to 128, and the last two, which do
+not include the I-blocks, medium and low bit-rates. <a href='https://sistemas-multimedia.github.io/contents/entropy_coding/'>SCAAC</a> is the entropy
+codec of the quantization indexes, and it is compared with TIFF. Notice
+that:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-17004x1'>The sub-pixel accuracy and the entropy coding provide the largest gains.
+     </li>
+<li class='enumerate' id='x1-17006x2'>The gain of most of the techniques depends a lot on the content.
+     </li>
+<li class='enumerate' id='x1-17008x3'>The hierarchical search is mainly useful because it is fast.</li></ol>
+<!-- l. 400 --><p class='indent'>   The RD curves of <span class='ecti-1000'>mobile </span>are:
+</p>
+<div class='center'>
+<!-- l. 402 --><p class='noindent'>
+</p><!-- l. 404 --><p class='noindent'><img alt='RD curves of the IPP... prototype in mobile' src='graphics/IPP_RD_mobile.png' style='width:700px;max-width:70vw' /></p></div>
+<!-- l. 410 --><p class='indent'>   The last configuration of the prototype needs between 1.25 and 1.4 times the rate of
+<a href='https://en.wikipedia.org/wiki/Advanced_Video_Coding'>H.264/AVC</a><span class='footnote-mark'><a href='#fn17x0' id='fn17x0-bk'><sup class='textsuperscript'>17</sup></a></span><a id='x1-17009f17'></a>
+for the same RMSE in this video. The main techniques of H.264/AVC that the
+prototype does not use are the blocks of variable size, the intra prediction, the
+deblocking filter inside the prediction loop, and the RD-optimized quantization.
+   
+                                                                  
+
+                                                                  
+</p>
+   <h3 class='sectionHead' id='resources'><span class='titlemark'>17   </span>   <a id='x1-1800017'></a>Resources</h3>
+<!-- l. 421 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-18002x1'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> in VCF.
+     </li>
+<li class='enumerate' id='x1-18004x2'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> in VCF.
+     </li>
+<li class='enumerate' id='x1-18006x3'><a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_block_ME.ipynb'>Full search block-based ME (Motion Estimation)</a>.
+     </li>
+<li class='enumerate' id='x1-18008x4'><a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_dense_ME.ipynb'>Full search dense (1x1) ME</a>.
+     </li>
+<li class='enumerate' id='x1-18010x5'><a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/farneback_ME.ipynb'>Farnebäck’s motion estimation</a>.
+     </li>
+<li class='enumerate' id='x1-18012x6'><a href='https://github.com/vicente-gonzalez-ruiz/motion_compensation/blob/master/introducing_IPPP.ipynb'>Introducing the Low-delay (IPP...) Mode</a>.
+     </li>
+<li class='enumerate' id='x1-18014x7'><a href='https://github.com/Sistemas-Multimedia/MRVC'>Multi-Resolution Video Coding (MRVC)</a>.</li></ol>
+   
+   <h3 class='sectionHead' id='todo'><span class='titlemark'>18   </span>   <a id='x1-1900018'></a>To-Do</h3>
+<!-- l. 434 --><p class='noindent'>
+                                                                  
+
+                                                                  
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-19002x1'>The module used in <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> should determine the block type (I,
+     P, or B) using the number of bits that actually the block requires after
      cuantization (now an heuristic using the variance of the quantized block
      is implemented). Notice that this implies that the blocks must be entropy
      encoded independently (the codec must operate at the block level, not at
-     the image one). For this, arithmetic coding is highly recommended<span class='footnote-mark'><a href='#fn9x0' id='fn9x0-bk'><sup class='textsuperscript'>9</sup></a></span><a id='x1-9003f9'></a>.
+     the image one). For this, arithmetic coding is highly recommended<span class='footnote-mark'><a href='#fn18x0' id='fn18x0-bk'><sup class='textsuperscript'>18</sup></a></span><a id='x1-19003f18'></a>.
      </li>
-<li class='enumerate' id='x1-9006x2'>Both,   <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and   <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> estimate the motion at the
+<li class='enumerate' id='x1-19006x2'>Both,  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a>  and  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a>  estimate  the  motion  at  the
      frames  resolution.  Better  predictions  can  be  generated  using  sub-pixel
-     motion estimation <span class='cite'>[<a href='#Xtimoner2000subpixel'>5</a>, <a href='#Xfarneback02'>1</a>]</span>.
+     motion estimation <span class='cite'>[<a href='#Xtimoner2000subpixel'>6</a>, <a href='#Xfarneback02'>1</a>]</span>.
      </li>
-<li class='enumerate' id='x1-9008x3'>Both,  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> load first the complete video
-     in memory to process it. This is a problem when the videos are long or
-     have a high resolution. Work at the frame level. Disks are faster enought.
+<li class='enumerate' id='x1-19008x3'>Both, <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> load first the complete video in
+     memory to process it. This is a problem when the videos are long or have
+     a high resolution. Work at the frame level. Disks are faster enought.
      </li>
-<li class='enumerate' id='x1-9010x4'>In the current implementation of  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> the reference frames have
+<li class='enumerate' id='x1-19010x4'>In the current implementation of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> the reference frames have
      the maximum quality when encoding, and this is not the case with the
      video is decoded (obviously, if the QSS is bigger than 1). To avoid the
      drift error along temporal resolution levels, use at the encoder the same
      references that the decoder will use. Notice that this implies that the
      quantization step size must known at compression time.
      </li>
-<li class='enumerate' id='x1-9012x5'>Create a video codec similar to the used in  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a>, but using
-     an “IBP...” scheme. In this case, the predicted images B use more than one
+<li class='enumerate' id='x1-19012x5'>Create a video codec similar to the used in <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a>, but using an
+     “IBP...” scheme. In this case, the predicted images B use more than one
      reference image <span class='cite'>[<a href='#Xvruiz__ME'>4</a>, <a href='#Xvruiz__MC'>3</a>]</span>. For now, use only the adjacent frames as reference.
 </li></ol>
    
-   <h3 class='sectionHead' id='references'><span class='titlemark'>9   </span> <a id='x1-100009'></a>References</h3>
-   <div class='thebibliography'>
-   <p class='bibitem'><span class='biblabel'>
- [1]<span class='bibsp'>   </span></span><a id='Xfarneback02'></a>Gunnar Farnebäck.  <a href='https://www.ida.liu.se/ext/WITAS-ev/Computer_Vision_Technologies/Papers/G_Farneback_thesis.pdf'><span class='ecti-1000'>Polynomial Expansion for Orientation and Motion
-   Estimation</span></a>. PhD thesis, Linköping University, Sweden, SE-581 83 Linköping,
-   Sweden, 2002. Dissertation No 790, ISBN 91-7373-475-6.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [2]<span class='bibsp'>   </span></span><a id='Xvruiz__MCTF'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/motion_compensated_temporal_filtering'>Motion Compensated Temporal Filtering (MCTF)</a>.
                                                                   
 
                                                                   
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [3]<span class='bibsp'>   </span></span><a id='Xvruiz__MC'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/motion_compensation'>Motion Compensation</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [4]<span class='bibsp'>   </span></span><a id='Xvruiz__ME'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation'>Motion Estimation</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [5]<span class='bibsp'>   </span></span><a id='Xtimoner2000subpixel'></a>Samson Joshua Timoner.   <a href='https://dspace.mit.edu/bitstream/handle/1721.1/86429/45164908-MIT.pdf?sequence=2'><span class='ecti-1000'>Subpixel motion estimation from sequences
-   of video images</span></a>. PhD thesis, Massachusetts Institute of Technology, 2000.
-</p>
-   </div>
-   <div class='footnotes'><a id='x1-2002x1'></a>
-<!-- l. 25 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>With pixels or coefficients, depending on the current domain in which the frame has been
-represented.</span></p><a id='x1-3002x2'></a>
-<!-- l. 39 --><p class='indent'>     <span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>The better the prediction, the lower the entropy of the residuals.</span></p><a id='x1-3004x2'></a>
-<!-- l. 42 --><p class='indent'>     <span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>In order to make a reversible process.</span></p><a id='x1-3006x2'></a>
-<!-- l. 45 --><p class='indent'>     <span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>At least, when we compensate in the image domain.</span></p><a id='x1-4002x3'></a>
-<!-- l. 56 --><p class='indent'>     <span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>In most of the situations, the determination of the true motion of the objects in a real scene
-is a ill-posed problem because it is impossible to find it using only a sequence of 2D images. A
-different situation is when we use al least 2 cameras.</span></p><a id='x1-5002x4'></a>
-<!-- l. 74 --><p class='indent'>     <span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>Some standards also use GOP (Group Of Pictures).</span></p><a id='x1-5004x4'></a>
-<!-- l. 80 --><p class='indent'>     <span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>Specifically, constant bit-rate encodings.</span></p><a id='x1-6002x5'></a>
-<!-- l. 93 --><p class='indent'>     <span class='footnote-mark'><a href='#fn8x0-bk' id='fn8x0'><sup class='textsuperscript'>8</sup></a></span><span class='ecrm-0800'>The part of the RDO procedure that controls the block-type.</span></p><a id='x1-9004x9'></a>
-<!-- l. 142 --><p class='noindent'><span class='footnote-mark'><a href='#fn9x0-bk' id='fn9x0'><sup class='textsuperscript'>9</sup></a></span><span class='ecrm-0800'>Notice that we can estimate the number of bits that a block can require when we encode
+   <h3 class='sectionHead' id='references'><span class='titlemark'>19   </span>   <a id='x1-2000019'></a>References</h3>
+   <section class='thebibliography' role='doc-bibliography'><dl><dt>
+ [1]</dt><dd><a id='Xfarneback02'></a>Gunnar  Farnebäck.   <a href='https://www.ida.liu.se/ext/WITAS-ev/Computer_Vision_Technologies/Papers/G_Farneback_thesis.pdf'><span class='ecti-1000'>Polynomial  Expansion  for  Orientation  and  Motion
+   Estimation</span></a>. PhD thesis, Linköping University, Sweden, SE-581 83 Linköping,
+   Sweden, 2002. Dissertation No 790, ISBN 91-7373-475-6.
+   </dd><dt>
+ [2]</dt><dd><a id='Xvruiz__MCTF'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/motion_compensated_temporal_filtering'>Motion Compensated Temporal Filtering (MCTF)</a>.
+   </dd><dt>
+ [3]</dt><dd><a id='Xvruiz__MC'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/motion_compensation'>Motion Compensation</a>.
+   </dd><dt>
+ [4]</dt><dd><a id='Xvruiz__ME'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation'>Motion Estimation</a>.
+   </dd><dt>
+ [5]</dt><dd><a id='Xsullivan1998rate'></a>G.J.  Sullivan  and  T. Wiegand.    Rate-distortion  optimization  for  video
+   compression. <span class='ecti-1000'>IEEE signal processing magazine</span>, 15(6):74–90, 1998.
+   </dd><dt>
+ [6]</dt><dd><a id='Xtimoner2000subpixel'></a>Samson Joshua  Timoner.   <a href='https://dspace.mit.edu/bitstream/handle/1721.1/86429/45164908-MIT.pdf?sequence=2'><span class='ecti-1000'>Subpixel motion estimation from sequences of
+   video images</span></a>. PhD thesis, Massachusetts Institute of Technology, 2000.
+   </dd></dl></section>
+                                                                  
+
+                                                                  
+   <div class='footnotes'>     <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 25 --><p class='noindent'><a id='x1-2002x1'></a><span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>With pixels or coefficients, depending on the current domain in which the frame has been
+represented.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 39 --><p class='noindent'><a id='x1-3002x2'></a><span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>The better the prediction, the lower the entropy of the residuals.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 42 --><p class='noindent'><a id='x1-3004x2'></a><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>In order to make a reversible process.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 45 --><p class='noindent'><a id='x1-3006x2'></a><span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>At least, when we compensate in the image domain.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 56 --><p class='noindent'><a id='x1-4002x3'></a><span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>In most of the situations, the determination of the true motion of the objects in a real scene is a
+ill-posed problem because it is impossible to find it using only a sequence of 2D images. A different
+situation is when we use al least 2 cameras.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 74 --><p class='noindent'><a id='x1-5002x4'></a><span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>Some standards also use GOP (Group Of Pictures).</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 80 --><p class='noindent'><a id='x1-5004x4'></a><span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>Specifically, constant bit-rate encodings.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 93 --><p class='noindent'><a id='x1-6002x5'></a><span class='footnote-mark'><a href='#fn8x0-bk' id='fn8x0'><sup class='textsuperscript'>8</sup></a></span><span class='ecrm-0800'>The part of the RDO procedure that controls the block-type.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 155 --><p class='noindent'><a id='x1-9004x9'></a><span class='footnote-mark'><a href='#fn9x0-bk' id='fn9x0'><sup class='textsuperscript'>9</sup></a></span><span class='ecrm-0800'>With closed-loop prediction, this error does not propagate, because the encoder knows it
+and the next frame can correct it.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 175 --><p class='noindent'><a id='x1-10002x9'></a><span class='footnote-mark'><a href='#fn10x0-bk' id='fn10x0'><sup class='textsuperscript'>10</sup></a></span><span class='ecrm-0800'>M. Bierling, </span><span class='ecti-0800'>Displacement Estimation by Hierarchical Blockmatching</span><span class='ecrm-0800'>, 1988.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 208 --><p class='noindent'><a id='x1-11002x10'></a><span class='footnote-mark'><a href='#fn11x0-bk' id='fn11x0'><sup class='textsuperscript'>11</sup></a></span><a href='https://en.wikipedia.org/wiki/Advanced_Video_Coding'><span class='ecrm-0800'>H.264/AVC</span></a> <span class='ecrm-0800'>also uses a 6-tap filter for the half-pixel positions.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 226 --><p class='noindent'><a id='x1-12002x11'></a><span class='footnote-mark'><a href='#fn12x0-bk' id='fn12x0'><sup class='textsuperscript'>12</sup></a></span><span class='ecrm-0800'>This is also the prediction used in H.264/AVC for square blocks.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 258 --><p class='noindent'><a id='x1-13003x12'></a><span class='footnote-mark'><a href='#fn13x0-bk' id='fn13x0'><sup class='textsuperscript'>13</sup></a></span><span class='ecrm-0800'>The length of its signed Exp-Golomb code.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 294 --><p class='noindent'><a id='x1-14003x13'></a><span class='footnote-mark'><a href='#fn14x0-bk' id='fn14x0'><sup class='textsuperscript'>14</sup></a></span><span class='mathjax-inline'>\(\lambda \) </span><span class='ecrm-0800'>is proportional to </span><span class='mathjax-inline'>\(q^2\) </span><span class='ecrm-0800'>because here the distortion is a squared error. In the motion estimation, it
+was an absolute one.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 327 --><p class='noindent'><a id='x1-15002x14'></a><span class='footnote-mark'><a href='#fn15x0-bk' id='fn15x0'><sup class='textsuperscript'>15</sup></a></span><span class='ecrm-0800'>They could be more useful in videos with a static background, which have not been
+tested.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 368 --><p class='noindent'><a id='x1-17002x16'></a><span class='footnote-mark'><a href='#fn16x0-bk' id='fn16x0'><sup class='textsuperscript'>16</sup></a></span><span class='ecrm-0800'>Similar to the Bjøntegaard Delta rate (BD-rate).</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 413 --><p class='noindent'><a id='x1-17010x16'></a><span class='footnote-mark'><a href='#fn17x0-bk' id='fn17x0'><sup class='textsuperscript'>17</sup></a></span><span class='ecrm-0800'>x264, also with IPP... GOFs of 16 frames, and its default options, that optimize the perceived
+quality more than the RMSE.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 448 --><p class='noindent'><a id='x1-19004x18'></a><span class='footnote-mark'><a href='#fn18x0-bk' id='fn18x0'><sup class='textsuperscript'>18</sup></a></span><span class='ecrm-0800'>Notice that we can estimate the number of bits that a block can require when we encode
 it with a a 0-order context-based arithmetic using the entropy of the data of the codec. If we
-have several context, the entropy can be computed context-based also.</span></p>                             </div>
+have several context, the entropy can be computed context-based also.</span></p></aside> 
+                             </div>
  
 </body> 
 </html>
