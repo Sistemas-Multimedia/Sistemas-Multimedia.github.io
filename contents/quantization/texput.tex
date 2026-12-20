@@ -140,6 +140,53 @@ the same bit rate.\footnote{Obviously, if the electronic noise is
   perceived as a source of distortion comparable to the quantization
   noise.}
 
+\subsection{The reconstruction offset}
+%{{{
+
+A deadzone quantizer truncates,
+\begin{equation}
+  k = \mathrm{sign}(x)\left\lfloor\frac{|x|}{\Delta}\right\rfloor,
+\end{equation}
+so all the samples with the same sign and
+$|x|\in[|k|\Delta, (|k|+1)\Delta)$ share the index $k$, and the decoder must select a representation level for all of
+them:
+\begin{equation}
+  y = \mathrm{sign}(k)(|k|+r)\Delta, \qquad 0\leq r<1,
+\end{equation}
+where $r$ is the \emph{reconstruction offset}. For example, if
+$\Delta=32$, the index $k=1$ represents the samples in $[32, 64)$, and it
+is decoded as 32 with $r=0$, and as 48 (the center of the interval) with
+$r=0.5$. The index 0 is always decoded as 0.
+
+With $r=0$, the absolute value of the samples is always
+underestimated. The $r$ that minimizes the MSE is the mean position of
+the samples in the interval.\footnote{The same idea of the centroids of
+  the Lloyd-Max quantizer (see below), but without changing the decision
+  levels nor sending the centroids.} If the samples were uniformly
+distributed, it would be 0.5, but the transform coefficients are
+concentrated around 0 (their distribution is similar to a Laplacian), so
+it is usually smaller.
+
+Notice that the code-stream does not depend on $r$ (in an image codec,
+only the decoder uses it), so the distortion decreases without
+increasing the rate. In VCF, $r$ is the parameter \texttt{-r} of the
+decoder (0 by default). This is the RMSE of the first frame of the
+sequence \emph{mobile}, with $\Delta=64$:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+  Transform & $r=0$ & $r=0.3$ & $r=0.45$ & $r=0.5$ \\
+  \hline
+  2D-DCT & 22.75 & 20.99 & 20.67 & 20.65 \\
+  2D-DWT & 23.48 & 21.95 & 21.73 & 21.74 \\
+  2D-KLT & 22.56 & 20.84 & 20.56 & 20.56 \\
+  2D-MDCT & 22.07 & 20.46 & 20.20 & 20.21 \\
+  None (pixels) & 33.01 & 22.03 & 19.55 & 19.49 \\
+\end{tabular}
+\end{center}
+
+%}}}
+
 \subsection*{Resources}
 
 \begin{enumerate}
@@ -269,4 +316,4 @@ and
 \section{References}
 
 \renewcommand{\addcontentsline}[3]{}% Remove functionality of \addcontentsline
-\bibliography{quantization,perception,information_theory,data_compression,image_processing,denoising}
+\bibliography{quantization,perception,information_theory,data_compression,image_processing,denoising,signal_processing}

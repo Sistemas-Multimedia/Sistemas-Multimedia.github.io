@@ -19,7 +19,7 @@
 
 <h1 class='titleHead'><a href='https://sistemas-multimedia.github.io/contents/entropy_coding/'>Entropy Coding</a></h1>
  <div class='author'><a href='https://vicente-gonzalez-ruiz.github.io/'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es/universidad/departamentos/informatica'><span class='ecrm-1200'>Departamento de Informática</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
-<div class='date'><span class='ecrm-1200'>November 21, 2026</span></div>
+<div class='date'><span class='ecrm-1200'>December 20, 2026</span></div>
    </div>
    
    <h3 class='likesectionHead' id='contents'> <a id='x1-1000'></a>Contents</h3>
@@ -29,10 +29,11 @@
 <br />   <span class='sectionToc'>3 <a href='#a-classification-of-entropy-encoders' id='QQ2-1-4'>A classification of entropy encoders</a></span>
 <br />   <span class='sectionToc'>4 <a href='#httpsenwikipediaorgwikihuffmancodinghuffman-coding-hc' id='QQ2-1-5'>Huffman Coding (HC)</a></span>
 <br />   <span class='sectionToc'>5 <a href='#httpsenwikipediaorgwikiarithmeticcodingarithmetic-coding-ac' id='QQ2-1-8'>Arithmetic Coding (AC)</a></span>
-<br />   <span class='sectionToc'>6 <a href='#httpszlibnet-zlib' id='QQ2-1-11'><span class='ectt-1000'>zlib</span></a></span>
-<br />   <span class='sectionToc'>7 <a href='#httpsenwikipediaorgwikiportablenetworkgraphicsportable-network-graphics-png' id='QQ2-1-13'>Portable Network Graphics (PNG)</a></span>
-<br />   <span class='sectionToc'>8 <a href='#httpsenwikipediaorgwikitifftagged-image-file-format-tiff' id='QQ2-1-15'>Tagged Image File Format (TIFF)</a></span>
-<br />   <span class='sectionToc'>9 <a href='#references' id='QQ2-1-17'>References</a></span>
+<br />   <span class='sectionToc'>6 <a href='#spatialcontext-adaptive-arithmetic-coding-scaac' id='QQ2-1-11'>Spatial-Context Adaptive Arithmetic Coding (SCAAC)</a></span>
+<br />   <span class='sectionToc'>7 <a href='#httpszlibnet-zlib' id='QQ2-1-13'><span class='ectt-1000'>zlib</span></a></span>
+<br />   <span class='sectionToc'>8 <a href='#httpsenwikipediaorgwikiportablenetworkgraphicsportable-network-graphics-png' id='QQ2-1-15'>Portable Network Graphics (PNG)</a></span>
+<br />   <span class='sectionToc'>9 <a href='#httpsenwikipediaorgwikitifftagged-image-file-format-tiff' id='QQ2-1-17'>Tagged Image File Format (TIFF)</a></span>
+<br />   <span class='sectionToc'>10 <a href='#references' id='QQ2-1-19'>References</a></span>
    </div>
    
    <h3 class='sectionHead' id='what-is-entropy-coding-ec'><span class='titlemark'>1   </span>   <a id='x1-20001'></a>What is Entropy Coding (EC)?</h3>
@@ -199,66 +200,126 @@ other prefix code) and an arithmetic code, vanishes.
                                                                   
 
                                                                   
-   <h3 class='sectionHead' id='httpszlibnet-zlib'><span class='titlemark'>6   </span>   <a id='x1-110006'></a><a href='https://zlib.net/'><span class='ectt-1000'>zlib</span></a></h3>
-<!-- l. 189 --><p class='noindent'><span class='ectt-1000'>zlib </span>is based on <a href='https://en.wikipedia.org/wiki/Deflate'>DEFLATE</a>, which in turn is based on LZ77 <span class='cite'>[<a href='#Xvruiz__LZW'>7</a>, <a href='#Xruiz2000compresion'>1</a>]</span> and Huffman coding.
-Therefore, <span class='ectt-1000'>zlib </span>exploits the repetition of symbols and also, the 0-order statistical
-redundancy<span class='footnote-mark'><a href='#fn3x0' id='fn3x0-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x1-11001f3'></a>.
-One of the main advantages of <span class='ectt-1000'>zlib </span>is that it is quite fast compared to symbol
-encoders such as HC and AC.
-</p><!-- l. 198 --><p class='indent'>   Nowadays, <span class='ectt-1000'>zlib </span>is a keystone in data manipulation because it is the basic library
-used in such important applications as <a href='https://en.wikipedia.org/wiki/ZIP_(file_format)'>Zip</a> and <a href='https://en.wikipedia.org/wiki/Gzip'>Gzip</a>.
+   <h3 class='sectionHead' id='spatialcontext-adaptive-arithmetic-coding-scaac'><span class='titlemark'>6   </span>   <a id='x1-110006'></a>Spatial-Context Adaptive Arithmetic Coding (SCAAC)</h3>
+<!-- l. 190 --><p class='noindent'>SCAAC is the entropy codec of VCF designed for the quantization indexes generated
+by the spatial transforms. Most of these indexes are 0, and the zeros are not
+randomly distributed: the neighbours of a 0 are usually 0. SCAAC exploits this
+redundancy with an adaptive arithmetic coder whose probabilistic model depends on
+a spatial context:
+</p><!-- l. 196 --><p class='indent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-11002x1'>The <span class='ecti-1000'>center </span>of each component is its most frequent value (usually, the one
+     that represents 0).
+     </li>
+<li class='enumerate' id='x1-11004x2'>
+     <!-- l. 199 --><p class='noindent'>The context of a sample is formed by the distances <span class='mathjax-inline'>\(L\)</span>, <span class='mathjax-inline'>\(T\)</span> and <span class='mathjax-inline'>\(TR\)</span> between the center
+     and the left, top and top-right neighbours:
+                                                                  
+
+                                                                  
+</p>
+     <pre class='verbatim' id='verbatim-3'>
+     
+     +--------------------------
+     |        T TR
+     |      L x
+     |
+     |    x: sample to encode
+     
+</pre>
+     <!-- l. 209 --><p class='nopar'> The distances are saturated, to have only 18 contexts: </p><div class='mathjax-env mathjax-equation'>\begin{equation} c = \min (L, 2) + 3\min (T, 2) + 9\min (TR, 1). \end{equation}</div>
+<a id='x1-11005r3'></a>
+     <!-- l. 214 --><p class='noindent'>With more contexts, the models would be more specific,
+     but each one would have fewer samples to learn the
+     probabilities.<span class='footnote-mark'><a href='#fn3x0' id='fn3x0-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x1-11006f3'></a>
+     </p></li>
+<li class='enumerate' id='x1-11009x3'>Each context has its own adaptive model: the count of a symbol is incremented
+     each time it is coded. The decoder does the same, so the probabilities are not
+     transmitted.</li></ol>
+<!-- l. 222 --><p class='indent'>   In the context 0 (the three neighbours are 0), the probability of a new 0 is close to
+1, and it costs a small fraction of a bit, something impossible with a Huffman
+code (see Eq. \eqref{eq:huffman_performance}). The idea is similar to the
+one of <a href='https://en.wikipedia.org/wiki/Context-adaptive_binary_arithmetic_coding'>CABAC</a> (H.264/AVC and HEVC), although CABAC codes binary
+symbols.
+</p><!-- l. 229 --><p class='indent'>   To be fast in Python, SCAAC codes the samples by <span class='ecti-1000'>wavefronts</span>: the samples with
+the same <span class='mathjax-inline'>\(x+2y\)</span> do not depend on each other (their <span class='mathjax-inline'>\(L\)</span>, <span class='mathjax-inline'>\(T\)</span> and <span class='mathjax-inline'>\(TR\)</span> neighbours belong to previous
+wavefronts), so they can be processed with vector operations.
+</p><!-- l. 234 --><p class='indent'>   SCAAC is lossless. Compared with TIFF (which uses <span class='ectt-1000'>zlib</span>, see below), it reduces
+the rate of an IPP... video codec between 41% and 44% (see <a href='https://sistemas-multimedia.github.io/contents/temporal_transforms/'>Temporal Transforms</a>).
+However, it is not a good choice for coding images in the pixel domain, because it
+does not predict the pixels, as PNG does.
    
 </p>
    <h4 class='likesubsectionHead' id='resources2'>  <a id='x1-12000'></a>Resources</h4>
-<!-- l. 204 --><p class='noindent'>
+<!-- l. 242 --><p class='noindent'>
+                                                                  
+
+                                                                  
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-12002x1'><a href='https://docs.python.org/3/library/zlib.html'><span class='ectt-1000'>zlib </span>— Compression compatible with gzip</a>.
+<li class='enumerate' id='x1-12002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/SCAAC.ipynb'>SCAAC in VCF</a>.
      </li>
-<li class='enumerate' id='x1-12004x2'><a href='https://numpy.org/doc/stable/reference/generated/numpy.savez.html'>Saving of NumPy arrays in a compressed form using zlib</a>.
-     </li>
-<li class='enumerate' id='x1-12006x3'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/z_lib.ipynb'>zlib in VCF</a>.</li></ol>
+<li class='enumerate' id='x1-12004x2'><a href='https://bamler-lab.github.io/constriction/'>constriction</a>, the library of entropy coders used by SCAAC.</li></ol>
    
-   <h3 class='sectionHead' id='httpsenwikipediaorgwikiportablenetworkgraphicsportable-network-graphics-png'><span class='titlemark'>7   </span>   <a id='x1-130007'></a><a href='https://en.wikipedia.org/wiki/Portable_Network_Graphics'>Portable Network Graphics (PNG)</a></h3>
-<!-- l. 215 --><p class='noindent'>PNG <span class='cite'>[<a href='#Xvruiz__PNG'>8</a>]</span> (pronounced “ping”) is a dictionary-based (string encoding) <a href='https://en.wikipedia.org/wiki/Lossless_compression'>lossless image
+   <h3 class='sectionHead' id='httpszlibnet-zlib'><span class='titlemark'>7   </span>   <a id='x1-130007'></a><a href='https://zlib.net/'><span class='ectt-1000'>zlib</span></a></h3>
+<!-- l. 249 --><p class='noindent'><span class='ectt-1000'>zlib </span>is based on <a href='https://en.wikipedia.org/wiki/Deflate'>DEFLATE</a>, which in turn is based on LZ77 <span class='cite'>[<a href='#Xvruiz__LZW'>7</a>, <a href='#Xruiz2000compresion'>1</a>]</span> and Huffman coding.
+Therefore, <span class='ectt-1000'>zlib </span>exploits the repetition of symbols and also, the 0-order statistical
+redundancy<span class='footnote-mark'><a href='#fn4x0' id='fn4x0-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x1-13001f4'></a>.
+One of the main advantages of <span class='ectt-1000'>zlib </span>is that it is quite fast compared to symbol
+encoders such as HC and AC.
+</p><!-- l. 258 --><p class='indent'>   Nowadays, <span class='ectt-1000'>zlib </span>is a keystone in data manipulation because it is the basic library
+used in such important applications as <a href='https://en.wikipedia.org/wiki/ZIP_(file_format)'>Zip</a> and <a href='https://en.wikipedia.org/wiki/Gzip'>Gzip</a>.
+   
+</p>
+   <h4 class='likesubsectionHead' id='resources3'>  <a id='x1-14000'></a>Resources</h4>
+<!-- l. 264 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-14002x1'><a href='https://docs.python.org/3/library/zlib.html'><span class='ectt-1000'>zlib </span>— Compression compatible with gzip</a>.
+     </li>
+<li class='enumerate' id='x1-14004x2'><a href='https://numpy.org/doc/stable/reference/generated/numpy.savez.html'>Saving of NumPy arrays in a compressed form using zlib</a>.
+     </li>
+<li class='enumerate' id='x1-14006x3'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/zlib.ipynb'>zlib in VCF</a>.</li></ol>
+   
+                                                                  
+
+                                                                  
+   <h3 class='sectionHead' id='httpsenwikipediaorgwikiportablenetworkgraphicsportable-network-graphics-png'><span class='titlemark'>8   </span>   <a id='x1-150008'></a><a href='https://en.wikipedia.org/wiki/Portable_Network_Graphics'>Portable Network Graphics (PNG)</a></h3>
+<!-- l. 275 --><p class='noindent'>PNG <span class='cite'>[<a href='#Xvruiz__PNG'>8</a>]</span> (pronounced “ping”) is a dictionary-based (string encoding) <a href='https://en.wikipedia.org/wiki/Lossless_compression'>lossless image
 compression format</a> used for representing <a href='https://en.wikipedia.org/wiki/Digital_data'>digital</a> <a href='https://en.wikipedia.org/wiki/Digital_image'>images</a> and <a href='https://en.wikipedia.org/wiki/Video'>videos</a> <span class='cite'>[<a href='#Xvruiz__image_video'>3</a>]</span> in III...
 format. The entropy encoder of PNG is based on HC and LZSS, and a pixel predictor
 that removes the spatial redundancy.
-</p><!-- l. 226 --><p class='indent'>   We must bear in mind that as such an image compressor, we can only interact
+</p><!-- l. 286 --><p class='indent'>   We must bear in mind that as such an image compressor, we can only interact
 with PNG at the image level, that is, it only accepts images (in shades of
 gray or in color, with the possibility of an <a href='https://en.wikipedia.org/wiki/Alpha_compositing'>alpha channel</a>), and only returns
 images.
    
-                                                                  
-
-                                                                  
 </p>
-   <h4 class='likesubsectionHead' id='resources3'>  <a id='x1-14000'></a>Resources</h4>
-<!-- l. 233 --><p class='noindent'>
+   <h4 class='likesubsectionHead' id='resources4'>  <a id='x1-16000'></a>Resources</h4>
+<!-- l. 293 --><p class='noindent'>
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-14002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/PNG.ipynb'>PNG in VCF</a>.</li></ol>
+<li class='enumerate' id='x1-16002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/PNG.ipynb'>PNG in VCF</a>.</li></ol>
    
-   <h3 class='sectionHead' id='httpsenwikipediaorgwikitifftagged-image-file-format-tiff'><span class='titlemark'>8   </span>   <a id='x1-150008'></a><a href='https://en.wikipedia.org/wiki/TIFF'>Tagged Image File Format (TIFF)</a></h3>
-<!-- l. 242 --><p class='noindent'>TIFF is a raster image file format with the following features:
+   <h3 class='sectionHead' id='httpsenwikipediaorgwikitifftagged-image-file-format-tiff'><span class='titlemark'>9   </span>   <a id='x1-170009'></a><a href='https://en.wikipedia.org/wiki/TIFF'>Tagged Image File Format (TIFF)</a></h3>
+<!-- l. 302 --><p class='noindent'>TIFF is a raster image file format with the following features:
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-15002x1'>Lossless (LZW) or lossy compression (JPEG).
+<li class='enumerate' id='x1-17002x1'>Lossless (LZW) or lossy compression (JPEG).
      </li>
-<li class='enumerate' id='x1-15004x2'>Supports several color spaces, such as RGB, CMYK, and grayscale.
+<li class='enumerate' id='x1-17004x2'>Supports several color spaces, such as RGB, CMYK, and grayscale.
      </li>
-<li class='enumerate' id='x1-15006x3'>Supports multi-page (multiple images) and layers (text).
+<li class='enumerate' id='x1-17006x3'>Supports multi-page (multiple images) and layers (text).
      </li>
-<li class='enumerate' id='x1-15008x4'>8-bit, 16-bit, 32-bit per pixel.
-     </li>
-<li class='enumerate' id='x1-15010x5'>Metadata-friendly (<a href='https://en.wikipedia.org/wiki/Exif'>EXIF</a>, <a href='https://en.wikipedia.org/wiki/Extensible_Metadata_Platform'>XMP</a>, and <a href='https://en.wikipedia.org/wiki/IPTC_Information_Interchange_Model'>IPTC</a>).</li></ol>
-   
                                                                   
 
                                                                   
-   <h4 class='likesubsectionHead' id='resources4'>  <a id='x1-16000'></a>Resources</h4>
-<!-- l. 256 --><p class='noindent'>
-     </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-16002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/PNG.ipynb'>TIFF in VCF</a>.</li></ol>
+<li class='enumerate' id='x1-17008x4'>8-bit, 16-bit, 32-bit per pixel.
+     </li>
+<li class='enumerate' id='x1-17010x5'>Metadata-friendly (<a href='https://en.wikipedia.org/wiki/Exif'>EXIF</a>, <a href='https://en.wikipedia.org/wiki/Extensible_Metadata_Platform'>XMP</a>, and <a href='https://en.wikipedia.org/wiki/IPTC_Information_Interchange_Model'>IPTC</a>).</li></ol>
    
-   <h3 class='sectionHead' id='references'><span class='titlemark'>9   </span>   <a id='x1-170009'></a>References</h3>
+   <h4 class='likesubsectionHead' id='resources5'>  <a id='x1-18000'></a>Resources</h4>
+<!-- l. 316 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-18002x1'>Usage of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/PNG.ipynb'>TIFF in VCF</a>.</li></ol>
+   
+   <h3 class='sectionHead' id='references'><span class='titlemark'>10   </span>   <a id='x1-1900010'></a>References</h3>
     <section class='thebibliography' role='doc-bibliography'><dl><dt>
   [1]</dt><dd><a id='Xruiz2000compresion'></a>Vicente González-Ruiz. <a href='http://www.hpca.ual.es/~vruiz/papers/tesis.pdf'><span class='ecti-1000'>Compresión Reversible y Transmisión de Imágenes</span></a>.
     PhD thesis, University of Almería (UAL), 2000.
@@ -274,6 +335,9 @@ images.
   [6]</dt><dd><a id='Xvruiz__information_theory'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/information_theory'>Information Theory</a>.
     </dd><dt>
   [7]</dt><dd><a id='Xvruiz__LZW'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/LZW'>Lempel-Ziv-Welch</a>.
+                                                                  
+
+                                                                  
     </dd><dt>
   [8]</dt><dd><a id='Xvruiz__PNG'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/PNG'>PNG (Portable Network Graphics)</a>.
     </dd><dt>
@@ -286,8 +350,11 @@ images.
  <aside class='footnotetext' role='doc-footnote'>
 <!-- l. 94 --><p class='noindent'><a id='x1-5005x4'></a><span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>In this case, Huffman can be ineffective. In an extreme case, the alphabet could have only two
 symbols, and therefore the Huffman encoder does not compress (or expand).</span></p></aside> 
+
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 216 --><p class='noindent'><a id='x1-11007x3'></a><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>This problem is known as </span><span class='ecti-0800'>context dilution</span><span class='ecrm-0800'>.</span></p></aside> 
  <aside class='footnotetext' role='doc-footnote'>
-<!-- l. 194 --><p class='noindent'><a id='x1-11002x6'></a><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>In other words, that some symbols are more frequently than others.</span></p></aside> 
+<!-- l. 254 --><p class='noindent'><a id='x1-13002x7'></a><span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>In other words, that some symbols are more frequently than others.</span></p></aside> 
                            </div>
  
 </body> 

@@ -111,6 +111,312 @@ types of frames: I, P, and B~\cite{vruiz__MC}. In a I-frame, all
 blocks are I-type. In a P frame, I- and P-type blocks can be found. In
 a B-frame all types of blocks can be used.
 
+\section{Closed-loop prediction}
+%{{{
+
+In an IPP... codec, each P-frame is predicted from the previous
+one. However, if the quantization is lossy, the decoder does not have
+the original frames, but their reconstructions. If the encoder used
+the original frames as references (\emph{open-loop} prediction), the
+predictions of the encoder and of the decoder would be different, and
+the error would accumulate frame after frame until the next
+I-frame. This is called \emph{drift}.
+
+To avoid it, the encoder includes a decoder and uses the reconstructed
+frames as references (\emph{closed-loop} prediction):
+\begin{align}
+  e_i &= s_i - \mathrm{MC}(\hat{s}_{i-1}, \mathbf{v}_i), \\
+  \hat{s}_i &= \mathrm{MC}(\hat{s}_{i-1}, \mathbf{v}_i) + \hat{e}_i,
+\end{align}
+where $s_i$ is the $i$-th frame, $\hat{s}_i$ its reconstruction,
+$\mathbf{v}_i$ the motion vectors (MVs), $e_i$ the residue and
+$\hat{e}_i$ the dequantized residue. Therefore, $s_i-\hat{s}_i =
+e_i-\hat{e}_i$: the error of a frame is only the quantization error of
+its own residue, and it does not accumulate.
+
+The following sections describe the techniques used in an
+experimental IPP... codec (a prototype) developed for VCF, that uses
+closed-loop prediction. In all of them, $q$ is the quantization step
+size of the P-frames. The letters in parentheses are the names of
+the corresponding parameters of the prototype.
+
+%}}}
+
+\section{Coding the residues with an image codec}
+%{{{
+
+The 2D codecs of VCF input 8-bit images, but the residues are signed:
+for 8-bit frames, they are in $[-255, 255]$. Two mappings are possible
+(\texttt{-R}):
+\begin{enumerate}
+\item \textbf{Offset}: $e+128$, clipped to $[0, 255]$. The residues in
+  $[-128, 127]$ are preserved, and the rest are clipped.\footnote{With
+  closed-loop prediction, this error does not propagate, because the
+  encoder knows it and the next frame can correct it.}
+\item \textbf{Halve}: $\lfloor(e+255)/2\rfloor$. Nothing is clipped,
+  but the least significant bit of the residue is lost.
+\end{enumerate}
+
+If the prediction is good, large residues are infrequent, and the
+first option (the default one) is usually preferable.
+
+%}}}
+
+\section{Hierarchical motion estimation}
+%{{{
+
+The \emph{full search} tests all the MVs of a search range (\texttt{-S})
+and selects, for each block (\texttt{-M}), the one that minimizes the
+Sum of Absolute Differences (SAD). It finds the best prediction, but it
+is slow, and generates noisy motion fields: among several candidates
+with a similar SAD, the selection is almost random.
+
+In the hierarchical (multiresolution) search\footnote{M. Bierling,
+  \emph{Displacement Estimation by Hierarchical Blockmatching}, 1988.}
+(\texttt{-E}), the frames are decomposed in a pyramid:
+\begin{enumerate}
+\item In the coarsest level, a full search is performed (with a search
+  range that is also smaller).
+\item In each finer level, each block inherits the MV of the block of
+  the previous level that contains it (multiplied by 2), and refines it
+  in a window of $\pm 1$ pixel.
+\end{enumerate}
+
+The size of the blocks is the same in all the levels, so in the coarse
+ones the blocks cover larger areas of the scene. As neighbouring blocks
+share their coarse estimation, the motion fields are smoother. In our
+experiments (with the sequence \emph{mobile}), the hierarchical search
+was between 6 and 9 times faster than the full search, and with blocks
+of $8\times 8$ pixels the number of different MVs decreased from 455 to
+72. The prediction, on the other hand, can be slightly worse.
+
+%}}}
+
+\section{Sub-pixel accuracy}
+%{{{
+
+In general, the objects do not move an integer number of pixels
+between frames. With sub-pixel
+accuracy~\cite{timoner2000subpixel} (\texttt{-A}), the MVs are
+measured in units of $1/2^A$ pixels, and the reference frame is
+interpolated at the fractional positions. The integer MV is refined
+with steps of $1/2$, $1/4$, ..., $1/2^A$ pixels, testing the 8
+neighbouring positions in each step.
+
+The prototype uses a separable Lanczos-3 filter (6 taps per
+dimension).\footnote{\href{https://en.wikipedia.org/wiki/Advanced_Video_Coding}{H.264/AVC} also uses a 6-tap
+  filter for the half-pixel positions.} The coefficients are integers,
+because the encoder and the decoder must generate exactly the same
+predictions.
+
+Quarter-pixel accuracy ($A=2$) is one of the most effective
+techniques: it reduces the rate between 12\% and 50\%, depending on the
+video (see Section~\ref{sec:IPP_results}). There are two reasons: the
+residues are smaller, and the interpolation also filters the
+quantization noise of the reference. The price is that the MVs are more
+expensive, which is important at low bit-rates.
+
+%}}}
+
+\section{Coding the motion vectors}
+%{{{
+
+The MVs are coded without loss. As neighbouring blocks usually have a
+similar motion, each MV is predicted\footnote{This is also the
+  prediction used in H.264/AVC for square blocks.} with the median (of
+each component) of the MVs of the left ($\mathbf{v}_L$), top
+($\mathbf{v}_T$) and top-right ($\mathbf{v}_{TR}$) blocks, which the
+decoder already knows, and only the difference is coded
+(\texttt{-V}), using an adaptive arithmetic coder:
+\begin{equation}
+  \mathbf{d} = \mathbf{v} -
+  \mathrm{median}(\mathbf{v}_L, \mathbf{v}_T, \mathbf{v}_{TR}).
+\end{equation}
+
+Notice that this only works if the motion field is smooth. With the
+noisy fields of the full search, the difference between two noisy MVs
+can have more entropy than the MVs, and the prediction can increase the
+rate. Therefore, the motion estimation and the coding of the MVs should
+be designed together.
+
+%}}}
+
+\section{Rate-constrained motion estimation}
+%{{{
+
+The MV with the smallest SAD is not necessarily the best one from a RD
+perspective, because its cost in bits can be higher than the bits
+saved in the residue. Using Lagrangian
+optimization~\cite{sullivan1998rate} (\texttt{-K}), each block selects
+the MV that minimizes
+\begin{equation}
+  J = \mathrm{SAD}(\mathbf{v}) + \lambda R(\mathbf{d}),
+  \qquad \lambda = Kq,
+\end{equation}
+where $R(\mathbf{d})$ is an estimation of the number of bits of the
+difference between the MV and its prediction.\footnote{The length of its
+  signed Exp-Golomb code.} Notice that:
+\begin{enumerate}
+\item $\lambda$ grows with $q$: at low bit-rates, the bits are more
+  valuable, and the motion fields must be cheaper (smoother).
+\item Among several candidates with a similar SAD, the MV closest to
+  its prediction is selected, which makes the prediction of the MVs
+  effective.
+\item Only the encoder is modified. The decoder does not know how the
+  MVs were selected.
+\item The prediction of a MV depends on the MVs selected for its
+  neighbours. The blocks can still be processed in parallel by
+  \emph{wavefronts}: the blocks with the same $c+2r$, where $r$ and $c$
+  are the row and the column of the block.
+\end{enumerate}
+
+The gain is larger when the MVs are an important part of the
+code-stream: with small blocks, and at low bit-rates. With $K=0.5$, the
+rate decreases between 3\% and 22\% with blocks of $16\times 16$, and
+between 15\% and 42\% with blocks of $8\times 8$.
+
+%}}}
+
+\section{I-blocks in the P-frames}
+%{{{
+
+When the motion compensation fails (uncovered areas, new objects, scene
+changes, ...), it can be better to code the block without
+prediction (\texttt{-I}). The encoder selects an I-block if
+\begin{equation}
+  D_I + \lambda R_I < D_P + \lambda(R_P + R(\mathbf{d})),
+  \qquad \lambda = cq^2,
+\end{equation}
+where $D$ and $R$ are the squared error and the number of bits of the
+block with each type, and $c$ is the value of the
+parameter.\footnote{$\lambda$ is proportional to $q^2$ because here the
+  distortion is a squared error. In the motion estimation, it was an
+  absolute one.} The prototype estimates both values with a
+$8\times 8$-DCT, a deadzone quantizer and Exp-Golomb codes. A flag per
+block signals the type.
+
+In the videos tested, which have no scene changes, the gain is small
+(3\% in the best case) and there can be losses. A possible reason is
+that the decision only considers the current frame, and not that the
+quality of the block also affects the prediction of the next
+frames. On the contrary, in a sequence of 10 frames created by joining
+two different videos (a very favourable case, with a scene change
+inside a GOF), the rate decreased by 50\%.
+
+%}}}
+
+\section{Why not skipped blocks?}
+%{{{
+
+In a skipped (S) block, neither the MV nor the residue are coded: the
+decoder uses the predicted MV and a null residue. In the standards,
+where the code-stream is organized by blocks, a skipped block saves
+all the syntax elements of the block.
+
+In VCF, the situation is different, because the residue of the frame is
+coded as an image: the quantization indexes of all the blocks are
+reordered in subbands and coded together. A block whose residue is
+quantized to 0 is already almost free, because an adaptive entropy codec
+with contexts needs a very small fraction of a bit for a 0
+surrounded by zeros. The same happens with the MVs that match their
+predictions, while signaling the skipped blocks has a cost. We tested
+them with the sequence \emph{mobile}: with blocks of $16\times 16$, the
+rate increased between 0.4\% and 0.8\%, and with blocks of $8\times 8$,
+the best result was a decrease of 1.8\%. As the encoder was also slower,
+they were removed.\footnote{They could be more useful in videos with a
+  static background, which have not been tested.}
+
+This is a general lesson: the efficiency of a coding tool depends on the
+rest of the codec.
+
+%}}}
+
+\section{The quality of the I-frames}
+%{{{
+
+In an IPP... scheme, all the P-frames of a GOF depend on its I-frame,
+directly (the first one) or through the previous P-frames (the
+rest). Where the residue is quantized to 0, a P-frame is a displaced
+copy of the previous one, with its quality. Therefore, the bits spent
+in the I-frame also benefit, in part, the rest of the frames of the
+GOF, and the I-frames should be quantized with a smaller step size than
+the P-frames (\texttt{-Q}):
+\begin{equation}
+  q_I = \max(8, Qq), \qquad 0 < Q \leq 1.
+\end{equation}
+The minimum of 8 is a limitation of the 2D codecs of VCF, whose
+quantization indexes have 8 bits (if $q<8$, $q_I=q$).
+
+With $Q=0.5$ and GOFs of 16 frames, the rate decreases between 11\% and
+20\% for the same RMSE at medium and low bit-rates. The drawback is
+that the quality is less uniform along the GOF.
+
+For the same reason, the reconstruction
+\href{https://sistemas-multimedia.github.io/contents/quantization/}{offset}
+of the deadzone quantizer (\texttt{-Y} in the I-frames and \texttt{-Z}
+in the P-frames) is especially important in the I-frames, where almost
+all its gain comes from.
+
+%}}}
+
+\section{Results of the IPP... prototype}
+\label{sec:IPP_results}
+%{{{
+
+The following table shows the average change of the rate for the same
+distortion (RMSE)\footnote{Similar to the Bj{\o}ntegaard Delta rate
+  (BD-rate).} when each technique is added to the previous ones
+(negative is better), in the first 32 frames of four videos, with GOFs
+of 16 frames and blocks of $16\times 16$.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrr}
+  Technique & \emph{mobile} & \emph{coastguard} & \emph{container} & \emph{stockholm} \\
+  \hline
+  Hierarchical ME (\texttt{-E 2}) & +0.7\% & +2.7\% & -3.8\% & +0.3\% \\
+  Quarter-pixel (\texttt{-A 2}) & -49.6\% & -11.6\% & -22.8\% & -24.8\% \\
+  SCAAC (\texttt{-c SCAAC}) & -41.4\% & -44.1\% & -42.2\% & -44.1\% \\
+  Rate-constrained ME (\texttt{-K 0.5}) & -3.2\% & -6.2\% & -17.6\% & -22.4\% \\
+  I-blocks (\texttt{-I 1}) & -0.4\% & +1.4\% & +4.1\% & -2.8\% \\
+  Better I-frames (\texttt{-Q 0.5}) & -13.9\% & -11.1\% & -19.6\% & not tested \\
+  Offsets (\texttt{-Y 0.45 -Z 0.2}) & -9.2\% & -3.1\% & -13.3\% & not tested \\
+\end{tabular}
+\end{center}
+
+The first row is compared with the full search, with integer MVs coded
+with the median prediction. The first five rows use $q$ from 8 to 128, and the last two, which do not
+include the I-blocks, medium and low bit-rates.
+\href{https://sistemas-multimedia.github.io/contents/entropy_coding/}{SCAAC}
+is the entropy codec of the quantization indexes, and it is compared
+with TIFF. Notice that:
+\begin{enumerate}
+\item The sub-pixel accuracy and the entropy coding provide the largest
+  gains.
+\item The gain of most of the techniques depends a lot on the content.
+\item The hierarchical search is mainly useful because it is fast.
+\end{enumerate}
+
+The RD curves of \emph{mobile} are:
+
+\begin{center}
+\ifdefined\HCode % HTML version
+\HCode{<img src="graphics/IPP_RD_mobile.png" style="width:700px;max-width:70vw" alt="RD curves of the IPP... prototype in mobile" />}
+\else
+\includegraphics[width=\textwidth]{graphics/IPP_RD_mobile.png}
+\fi
+\end{center}
+
+The last configuration of the prototype needs between 1.25 and 1.4 times
+the rate of \href{https://en.wikipedia.org/wiki/Advanced_Video_Coding}{H.264/AVC}\footnote{x264, also with IPP...
+  GOFs of 16 frames, and its default options, that optimize the perceived
+  quality more than the RMSE.} for the same RMSE in this video. The
+main techniques of H.264/AVC that the prototype does not use are the
+blocks of variable size, the intra prediction, the deblocking filter
+inside the prediction loop, and the RD-optimized quantization.
+
+%}}}
+
 \section{Resources}
 \begin{enumerate}
 \item \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb}{IPP\_DCT.ipynb} in VCF.
@@ -179,6 +485,6 @@ a B-frame all types of blocks can be used.
 %{{{
 
 \renewcommand{\addcontentsline}[3]{}% Remove functionality of \addcontentsline
-\bibliography{image_pyramids,DWT,motion_estimation,video_compression}
+\bibliography{image_pyramids,DWT,motion_estimation,video_compression,rate_control}
 
 %}}}
