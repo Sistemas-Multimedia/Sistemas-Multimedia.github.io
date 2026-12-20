@@ -363,7 +363,8 @@ deblocking filter inside the prediction loop, and the RD-optimized quantization.
      </p><ol class='enumerate1'>
 <li class='enumerate' id='x1-18002x1'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> in VCF.
      </li>
-<li class='enumerate' id='x1-18004x2'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> in VCF.
+<li class='enumerate' id='x1-18004x2'><a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a>  in  VCF  (the  MCTF  module  and  its  notebook  will  be
+     available soon).
      </li>
 <li class='enumerate' id='x1-18006x3'><a href='https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_block_ME.ipynb'>Full search block-based ME (Motion Estimation)</a>.
      </li>
@@ -375,11 +376,11 @@ deblocking filter inside the prediction loop, and the RD-optimized quantization.
      </li>
 <li class='enumerate' id='x1-18014x7'><a href='https://github.com/Sistemas-Multimedia/MRVC'>Multi-Resolution Video Coding (MRVC)</a>.</li></ol>
    
-   <h3 class='sectionHead' id='todo'><span class='titlemark'>18   </span>   <a id='x1-1900018'></a>To-Do</h3>
-<!-- l. 434 --><p class='noindent'>
                                                                   
 
                                                                   
+   <h3 class='sectionHead' id='todo'><span class='titlemark'>18   </span>   <a id='x1-1900018'></a>To-Do</h3>
+<!-- l. 435 --><p class='noindent'>
      </p><ol class='enumerate1'>
 <li class='enumerate' id='x1-19002x1'>The module used in <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> should determine the block type (I,
      P, or B) using the number of bits that actually the block requires after
@@ -388,29 +389,27 @@ deblocking filter inside the prediction loop, and the RD-optimized quantization.
      encoded independently (the codec must operate at the block level, not at
      the image one). For this, arithmetic coding is highly recommended<span class='footnote-mark'><a href='#fn18x0' id='fn18x0-bk'><sup class='textsuperscript'>18</sup></a></span><a id='x1-19003f18'></a>.
      </li>
-<li class='enumerate' id='x1-19006x2'>Both,  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a>  and  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a>  estimate  the  motion  at  the
-     frames  resolution.  Better  predictions  can  be  generated  using  sub-pixel
-     motion estimation <span class='cite'>[<a href='#Xtimoner2000subpixel'>6</a>, <a href='#Xfarneback02'>1</a>]</span>.
+<li class='enumerate' id='x1-19006x2'>Both, <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> (available soon) estimate the
+     motion at the frames resolution. Better predictions can be generated using
+     sub-pixel motion estimation <span class='cite'>[<a href='#Xtimoner2000subpixel'>6</a>, <a href='#Xfarneback02'>1</a>]</span>.
      </li>
-<li class='enumerate' id='x1-19008x3'>Both, <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> load first the complete video in
-     memory to process it. This is a problem when the videos are long or have
-     a high resolution. Work at the frame level. Disks are faster enought.
+<li class='enumerate' id='x1-19008x3'>Both, <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a> and <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> (available soon) load first the
+     complete video in memory to process it. This is a problem when the videos
+     are long or have a high resolution. Work at the frame level. Disks are faster
+     enought.
      </li>
-<li class='enumerate' id='x1-19010x4'>In the current implementation of <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a> the reference frames have
-     the maximum quality when encoding, and this is not the case with the
-     video is decoded (obviously, if the QSS is bigger than 1). To avoid the
-     drift error along temporal resolution levels, use at the encoder the same
-     references that the decoder will use. Notice that this implies that the
-     quantization step size must known at compression time.
+<li class='enumerate' id='x1-19010x4'>In  the  current  implementation  of  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb'>MCTF.ipynb</a>  (available  soon)  the
+     reference frames have the maximum quality when encoding, and this is
+     not the case with the video is decoded (obviously, if the QSS is bigger
+     than 1). To avoid the drift error along temporal resolution levels, use at
+     the encoder the same references that the decoder will use. Notice that this
+     implies that the quantization step size must known at compression time.
      </li>
 <li class='enumerate' id='x1-19012x5'>Create a video codec similar to the used in <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb'>IPP_DCT.ipynb</a>, but using an
      “IBP...” scheme. In this case, the predicted images B use more than one
      reference image <span class='cite'>[<a href='#Xvruiz__ME'>4</a>, <a href='#Xvruiz__MC'>3</a>]</span>. For now, use only the adjacent frames as reference.
 </li></ol>
    
-                                                                  
-
-                                                                  
    <h3 class='sectionHead' id='references'><span class='titlemark'>19   </span>   <a id='x1-2000019'></a>References</h3>
    <section class='thebibliography' role='doc-bibliography'><dl><dt>
  [1]</dt><dd><a id='Xfarneback02'></a>Gunnar  Farnebäck.   <a href='https://www.ida.liu.se/ext/WITAS-ev/Computer_Vision_Technologies/Papers/G_Farneback_thesis.pdf'><span class='ecti-1000'>Polynomial  Expansion  for  Orientation  and  Motion
@@ -474,7 +473,7 @@ tested.</span></p></aside>
 <!-- l. 413 --><p class='noindent'><a id='x1-17010x16'></a><span class='footnote-mark'><a href='#fn17x0-bk' id='fn17x0'><sup class='textsuperscript'>17</sup></a></span><span class='ecrm-0800'>x264, also with IPP... GOFs of 16 frames, and its default options, that optimize the perceived
 quality more than the RMSE.</span></p></aside> 
 <aside class='footnotetext' role='doc-footnote'>
-<!-- l. 448 --><p class='noindent'><a id='x1-19004x18'></a><span class='footnote-mark'><a href='#fn18x0-bk' id='fn18x0'><sup class='textsuperscript'>18</sup></a></span><span class='ecrm-0800'>Notice that we can estimate the number of bits that a block can require when we encode
+<!-- l. 449 --><p class='noindent'><a id='x1-19004x18'></a><span class='footnote-mark'><a href='#fn18x0-bk' id='fn18x0'><sup class='textsuperscript'>18</sup></a></span><span class='ecrm-0800'>Notice that we can estimate the number of bits that a block can require when we encode
 it with a a 0-order context-based arithmetic using the entropy of the data of the codec. If we
 have several context, the entropy can be computed context-based also.</span></p></aside> 
                              </div>

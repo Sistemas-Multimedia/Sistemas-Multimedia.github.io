@@ -420,7 +420,8 @@ inside the prediction loop, and the RD-optimized quantization.
 \section{Resources}
 \begin{enumerate}
 \item \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb}{IPP\_DCT.ipynb} in VCF.
-\item \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb} in VCF.
+\item \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb} in VCF
+  (the MCTF module and its notebook will be available soon).
 \item \href{https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_block_ME.ipynb}{Full search block-based ME (Motion Estimation)}.
 \item \href{https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/full_search_dense_ME.ipynb}{Full search dense (1x1) ME}.
 \item \href{https://github.com/vicente-gonzalez-ruiz/motion_estimation/blob/main/src/motion_estimation/farneback_ME.ipynb}{Farnebäck's motion estimation}.
@@ -450,20 +451,20 @@ inside the prediction loop, and the RD-optimized quantization.
 \item Both,
   \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb}{IPP\_DCT.ipynb}
   and
-  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb}
+  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb} (available soon)
   estimate the motion at the frames resolution. Better predictions can
   be generated using sub-pixel motion estimation \cite{timoner2000subpixel,farneback02}.
 
 \item Both,
   \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/IPP_DCT.ipynb}{IPP\_DCT.ipynb}
   and
-  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb}
+  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb} (available soon)
   load first the complete video in memory to process it. This is a
   problem when the videos are long or have a high resolution. Work at
   the frame level. Disks are faster enought.
 
 \item In the current implementation of
-  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb}
+  \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/MCTF.ipynb}{MCTF.ipynb} (available soon)
   the reference frames have the maximum quality when encoding, and
   this is not the case with the video is decoded (obviously, if the
   QSS is bigger than 1). To avoid the drift error along temporal
