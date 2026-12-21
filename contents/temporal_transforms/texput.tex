@@ -171,8 +171,7 @@ Sum of Absolute Differences (SAD). It finds the best prediction, but it
 is slow, and generates noisy motion fields: among several candidates
 with a similar SAD, the selection is almost random.
 
-In the hierarchical (multiresolution) search\footnote{M. Bierling,
-  \emph{Displacement Estimation by Hierarchical Blockmatching}, 1988.}
+In the hierarchical (multiresolution) search~\cite{bierling1988displacement}
 (\texttt{-E}), the frames are decomposed in a pyramid:
 \begin{enumerate}
 \item In the coarsest level, a full search is performed (with a search
@@ -359,6 +358,114 @@ all its gain comes from.
 
 %}}}
 
+\section{Overlapped block motion compensation (OBMC)}
+%{{{
+
+In block-based MC, the prediction is built by pasting blocks from the
+reference, so it has steps at the borders of the blocks where the MVs
+of two neighbouring blocks are different, and the residue must code
+them. With OBMC~\cite{orchard1994overlapped}\footnote{H.263 already used it.} (\texttt{-O}), each block
+is extended over its neighbours, and the prediction of each pixel is a
+weighted average of the predictions generated with the MVs of the
+blocks that cover it:
+\begin{equation}
+  \hat{p}(\mathbf{x}) = \sum_b w_b(\mathbf{x})\,
+  \hat{s}_{i-1}(\mathbf{x} + \mathbf{v}_b),
+  \qquad \sum_b w_b(\mathbf{x}) = 1,
+\end{equation}
+where the windows $w_b$ are raised cosines, separable, that overlap
+their neighbours by the size of the block (in each dimension, each pixel
+is covered by two blocks, so 4 predictions are averaged). The weights
+are integers (6 bits), because the encoder and the decoder must
+generate the same predictions. Notice that:
+\begin{enumerate}
+\item The MVs are the same (they are estimated without overlap), so the
+  rate of the motion fields does not change. Only the predictions do.
+\item The steps of the prediction disappear, and where the motion is not
+  a translation of the whole block, the average of several predictions
+  is also better.
+\item The decoder is slower: 4 interpolations per pixel (in our
+  experiments, the decoding time increased about 1.8 times).
+\end{enumerate}
+
+The overlap was tested with 4, 8 and 16 pixels (with blocks of
+$16\times 16$); the largest one was the best. The gain is larger in
+videos with complex motion (see Section~\ref{sec:IPP_results}). In
+\emph{container}, whose background is static, the prediction was
+already good, and OBMC increases the rate slightly.
+
+%}}}
+
+\section{Deblocking filter inside the prediction loop}
+%{{{
+
+At medium and low bit-rates, the quantization of the DCT coefficients
+generates steps at the borders of the blocks of the DCT (the
+\emph{blocking} artifact). A deblocking filter smooths these
+steps. VCF uses a filter similar to the normal filter of
+H.264/AVC~\cite{list2003adaptive}: in each line of pixels
+$p_2\,p_1\,p_0\,|\,q_0\,q_1\,q_2$ that crosses a border, if
+\begin{equation}
+  |p_0-q_0| < \alpha, \quad |p_1-p_0| < \beta, \quad |q_1-q_0| < \beta,
+\end{equation}
+(a small step between two flat regions, usually an artifact, and not an
+edge of the image), $p_0$ and $q_0$ are moved towards each other by
+\begin{equation}
+  \Delta = \mathrm{clip}\Big(\frac{4(q_0-p_0) + (p_1-q_1)}{8},
+  -t_c, t_c\Big),
+\end{equation}
+and, if $p_2$ ($q_2$) is similar to $p_0$ ($q_0$), also $p_1$
+($q_1$). $\alpha$, $\beta$ and $t_c$ are proportional to $q/B$ ($B$ is
+the size of the blocks), because the steps are proportional to the
+quantization step. They were adjusted to minimize the RMSE.
+
+The filter can be used in two places:
+\begin{enumerate}
+\item \textbf{Only in the decoder (post-filter)}: this is the case of
+  the image codec (\texttt{2D-DCT.py -D}). In an IPP... codec, this is
+  not possible, because the encoder would use as references frames that
+  the decoder does not have: the closed loop would be broken (drift).
+\item \textbf{Inside the prediction loop} (\texttt{-F}): the encoder and
+  the decoder filter each reconstructed frame, and the filtered frame
+  is both the output of the decoder and the reference of the next
+  frame. Therefore, the filter also improves the predictions.
+\end{enumerate}
+
+A first version filtered all the borders of all the frames, and it was
+worse at low bit-rates (in \emph{mobile}, with $q=128$, the RMSE
+increased from 23.31 to 24.84). The reason: where the residue is
+quantized to 0, a P-frame is a copy of its reference, that had already
+been filtered. Filtering it again blurs the image more and more along
+the GOF. H.264/AVC avoids this by computing a \emph{boundary
+  strength} for each border, and, in the same way, the prototype only
+filters (in the P-frames) the borders where something has changed with
+respect to the reference: one of the two blocks has a non-zero residue
+or is an I-block, or their MVs differ in 1 pixel or more. In the
+I-frames, all the borders are filtered. The decoder knows all this
+information, so nothing is sent.
+
+The thresholds adjusted for images were also the best inside the loop:
+multiplied by 0.5, 1.5 and 2, the rate increased, except with 1.5 in
+\emph{coastguard} ($-0.4\%$). Notice that the filter is applied to the
+borders of the DCT blocks, so it is only used with the DCT: the DWT
+does not generate blocking.
+
+%}}}
+
+\section{Coding the residues with the DWT}
+%{{{
+
+The residues can also be coded with the
+\href{https://sistemas-multimedia.github.io/contents/spatial_transforms/}{DWT}
+(\texttt{-T 2D-DWT}). In \emph{mobile}, the rate increased between
+4.6\% (bior4.4) and 7.5\% (db5) with respect to the DCT. With OBMC,
+the DWT gains more than the DCT (6.9\% vs.\ 5.4\%), probably because
+the steps of the prediction are expensive for a transform that is not
+applied by blocks, but the DCT with OBMC is still the best
+option. Moreover, the DCT can use the loop filter.
+
+%}}}
+
 \section{Results of the IPP... prototype}
 \label{sec:IPP_results}
 %{{{
@@ -381,12 +488,19 @@ of 16 frames and blocks of $16\times 16$.
   I-blocks (\texttt{-I 1}) & -0.4\% & +1.4\% & +4.1\% & -2.8\% \\
   Better I-frames (\texttt{-Q 0.5}) & -13.9\% & -11.1\% & -19.6\% & not tested \\
   Offsets (\texttt{-Y 0.45 -Z 0.2}) & -9.2\% & -3.1\% & -13.3\% & not tested \\
+  OBMC (\texttt{-O}) & -5.4\% & -6.7\% & +1.6\% & not tested \\
+  Loop filter (\texttt{-F}) & -3.2\% & -6.3\% & -2.1\% & not tested \\
 \end{tabular}
 \end{center}
 
 The first row is compared with the full search, with integer MVs coded
-with the median prediction. The first five rows use $q$ from 8 to 128, and the last two, which do not
-include the I-blocks, medium and low bit-rates.
+with the median prediction. The first five rows use $q$ from 8 to 128. The last four do not
+include the I-blocks, and the \texttt{-Q} and offsets rows use medium
+and low bit-rates (the last two, $q$ from 8 to 128). Without OBMC, the
+loop filter reduces the rate a bit more (4.9\%, 9.8\% and 2.5\%), because
+both techniques reduce the same steps between blocks: in
+\emph{container}, the best option is \texttt{-F} without
+\texttt{-O}.
 \href{https://sistemas-multimedia.github.io/contents/entropy_coding/}{SCAAC}
 is the entropy codec of the quantization indexes, and it is compared
 with TIFF. Notice that:
@@ -407,13 +521,13 @@ The RD curves of \emph{mobile} are:
 \fi
 \end{center}
 
-The last configuration of the prototype needs between 1.25 and 1.4 times
-the rate of \href{https://en.wikipedia.org/wiki/Advanced_Video_Coding}{H.264/AVC}\footnote{x264, also with IPP...
+The best configuration of the prototype (with \texttt{-O -F}) needs 1.26
+times the rate of \href{https://en.wikipedia.org/wiki/Advanced_Video_Coding}{H.264/AVC}\footnote{x264, also with IPP...
   GOFs of 16 frames, and its default options, that optimize the perceived
-  quality more than the RMSE.} for the same RMSE in this video. The
-main techniques of H.264/AVC that the prototype does not use are the
-blocks of variable size, the intra prediction, the deblocking filter
-inside the prediction loop, and the RD-optimized quantization.
+  quality more than the RMSE.} for the same RMSE in this video (1.25 in \emph{coastguard}, and 1.51 in
+\emph{container} with only \texttt{-F}). The main techniques of
+H.264/AVC that the prototype does not use are the blocks of variable
+size, the intra prediction, and the RD-optimized quantization.
 
 %}}}
 

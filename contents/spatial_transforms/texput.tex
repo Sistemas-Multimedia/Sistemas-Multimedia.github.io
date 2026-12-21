@@ -225,6 +225,20 @@ of 8x8 pixels because:
 In VCF has been implemented the
 \href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-DCT.ipynb}{2D-DCT}.
 
+At low bit-rates, the quantization of the blocks generates steps at
+their borders (blocking). The decoder of 2D-DCT can smooth them with a
+deblocking filter (\texttt{-D}), similar to the one of
+H.264/AVC~\cite{list2003adaptive}, that only modifies the small steps
+between flat regions (that are usually artifacts, and not edges of the
+image), with thresholds proportional to the quantization step. In the
+image \emph{mobile}, it reduces the rate between 1.4\% and 2.7\% for
+the same RMSE (up to 0.3 dB at low bit-rates). The filter is adjusted
+to minimize the RMSE, so it is conservative: the blocks are softened,
+but they are still visible. Video codecs use it inside the prediction
+loop (see
+\href{https://sistemas-multimedia.github.io/contents/temporal_transforms/}{Temporal
+  Transforms}).
+
 \section{Modified DCT (MDCT)}
 To avoid blockiness we can overlap the blocks. The MDCT was
 speficically designed to avoid this artifact. See
@@ -274,7 +288,7 @@ advantages:
 \end{enumerate}
 
 VCF implements
-\href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-KLT.ipynb}{2D-DWT}.
+\href{https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-DWT.ipynb}{2D-DWT}.
 
 \section{RD-optimized Learned Block Transform (LBT)}
 Neural networks are good learning things. Specifically, autoencoders
@@ -416,7 +430,7 @@ In VCF has been implemented a block-wise
 %{{{
 
 \renewcommand{\addcontentsline}[3]{}% Remove functionality of \addcontentsline
-\bibliography{projects,signal_processing,neural_nets,information_theory,JPEG2000,data_compression}
+\bibliography{projects,signal_processing,neural_nets,information_theory,JPEG2000,data_compression,video_compression}
 
 %}}}
 

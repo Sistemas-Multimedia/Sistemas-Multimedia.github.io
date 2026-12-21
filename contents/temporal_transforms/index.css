@@ -34,16 +34,6 @@
 .ecbx-1000{ font-weight: bold;}
 .ecbx-1000{ font-weight: bold;}
 .ecbx-1000{ font-weight: bold;}
-.ecti-0800{font-size:80%; font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
-.ecti-0800{ font-style: italic;}
 .ectt-0800{font-size:80%; font-family: monospace,monospace;}
 .ectt-0800{ font-family: monospace,monospace;}
 .ectt-0800{ font-family: monospace,monospace;}
@@ -54,6 +44,16 @@
 .ectt-0800{ font-family: monospace,monospace;}
 .ectt-0800{ font-family: monospace,monospace;}
 .ectt-0800{ font-family: monospace,monospace;}
+.ecti-0800{font-size:80%; font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
+.ecti-0800{ font-style: italic;}
 p{margin-top:0;margin-bottom:0}
 p.indent{text-indent:0;}
 p + p{margin-top:1em;}
