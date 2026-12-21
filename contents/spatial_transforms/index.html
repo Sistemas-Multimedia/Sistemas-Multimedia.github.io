@@ -1,6 +1,6 @@
 <!DOCTYPE html> 
 <html lang='en-US' xml:lang='en-US'> 
-<head> <title> Spatial Transforms</title> 
+<head> <title>Spatial Transforms</title> 
 <meta charset='utf-8' /> 
 <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
 <meta content='width=device-width,initial-scale=1' name='viewport' /> 
@@ -17,12 +17,12 @@
 
                                                                   
 
-<h2 class='titleHead'> <a href='https://sistemas-multimedia.github.io/contents/spatial_transforms/'>Spatial Transforms</a></h2>
- <div class='author'> <a href='https://vicente-gonzalez-ruiz.github.io/'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>-  </span><a href='https://www.ual.es/universidad/departamentos/informatica'><span class='ecrm-1200'>Departamento de Informática</span></a> <span class='ecrm-1200'>-  </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
-<div class='date'><span class='ecrm-1200'>March 4, 2026</span></div>
+<h1 class='titleHead'><a href='https://sistemas-multimedia.github.io/contents/spatial_transforms/'>Spatial Transforms</a></h1>
+ <div class='author'><a href='https://vicente-gonzalez-ruiz.github.io/'><span class='ecrm-1200'>Vicente González Ruiz</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es/universidad/departamentos/informatica'><span class='ecrm-1200'>Departamento de Informática</span></a> <span class='ecrm-1200'>- </span><a href='https://www.ual.es'><span class='ecrm-1200'>UAL</span></a></div><br />
+<div class='date'><span class='ecrm-1200'>December 21, 2026</span></div>
    </div>
    
-   <h3 class='likesectionHead' id='contents'><a id='x1-1000'></a>Contents</h3>
+   <h3 class='likesectionHead' id='contents'> <a id='x1-1000'></a>Contents</h3>
    <div class='tableofcontents'>
    <span class='sectionToc'>1 <a href='#spatial-decorrelation' id='QQ2-1-2'>Spatial decorrelation</a></span>
 <br />   <span class='sectionToc'>2 <a href='#benefits-of-spatial-transforms' id='QQ2-1-3'>Benefits of spatial transforms</a></span>
@@ -49,7 +49,7 @@
                                                                   
 
                                                                   
-   <h3 class='sectionHead' id='spatial-decorrelation'><span class='titlemark'>1   </span> <a id='x1-20001'></a>Spatial decorrelation</h3>
+   <h3 class='sectionHead' id='spatial-decorrelation'><span class='titlemark'>1   </span>   <a id='x1-20001'></a>Spatial decorrelation</h3>
 <!-- l. 46 --><p class='noindent'>Spatial transforms used in image and video compression exploit the statistical correlation (and
 perceptual redundancy<span class='footnote-mark'><a href='#fn1x0' id='fn1x0-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x1-2001f1'></a>)
 that the pixels show as a consequence of the spatial (2D) correlation that is present
@@ -69,7 +69,7 @@ spatial resolution in the image pyramid and position inside of the pyramid
 level.
    
 </p>
-   <h3 class='sectionHead' id='benefits-of-spatial-transforms'><span class='titlemark'>2   </span> <a id='x1-30002'></a>Benefits of spatial transforms</h3>
+   <h3 class='sectionHead' id='benefits-of-spatial-transforms'><span class='titlemark'>2   </span>   <a id='x1-30002'></a>Benefits of spatial transforms</h3>
 <!-- l. 73 --><p class='noindent'>Most spatial transforms provide:
      </p><ol class='enumerate1'>
 <li class='enumerate' id='x1-3002x1'><span class='ecbx-1000'>Energy concentration: </span>Usually, a small set of (low-frequency) coefficients
@@ -79,7 +79,7 @@ level.
      range of the coefficients is higher than the dynamic range of the pixels<span class='footnote-mark'><a href='#fn4x0' id='fn4x0-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x1-3005f4'></a>.
      </li>
 <li class='enumerate' id='x1-3008x2'><span class='ecbx-1000'>Low/High  frequency  analysis:  </span>The  human  visual  system  is  more
-     sensitive to the low frequencies (for this reason, the  <a href='https://en.wikipedia.org/wiki/Contrast_(vision)#Contrast_sensitivity'>contrast sensitiviy
+     sensitive to the low frequencies (for this reason, the <a href='https://en.wikipedia.org/wiki/Contrast_(vision)#Contrast_sensitivity'>contrast sensitiviy
      function</a> is not flat). This means that we can quantize more severely the
      high frequencies without generating a perceptible distortion.
      </li>
@@ -90,11 +90,11 @@ level.
      reconstruct the original image by resolution levels <span class='cite'>[<a href='#Xvruiz__DWT'>3</a>]</span>. This option can be
      interesting when the resolution at which the image must be reconstructed
      is not known a priori. For example, JPEG 2000 (which is based on the
-     2D-DWT) is used in  <a href='https://jpeg.org/jpeg2000/applications.html'>digital cinema</a> because, although movie players do
+     2D-DWT) is used in <a href='https://jpeg.org/jpeg2000/applications.html'>digital cinema</a> because, although movie players do
      not have the same resolution in all movie theaters, the same code-stream
      (with the maximum resolution) can be used in all of them.</li></ol>
    
-   <h3 class='sectionHead' id='scalar-quantization-and-ratedistortion-optimization-in-the-transform-domain'><span class='titlemark'>3   </span> <a id='x1-40003'></a>Scalar quantization and rate-distortion optimization in the transform
+   <h3 class='sectionHead' id='scalar-quantization-and-ratedistortion-optimization-in-the-transform-domain'><span class='titlemark'>3   </span>   <a id='x1-40003'></a>Scalar quantization and rate-distortion optimization in the transform
 domain</h3>
 <!-- l. 109 --><p class='noindent'>Scalar quantization is efficient in the transform domain because the coefficients
 are decorrelated. The next logical step (after quantization) is the entropy
@@ -109,7 +109,7 @@ distortion or rate, the quantization step size used in each subband should gener
 the same slope.
    
 </p>
-   <h3 class='sectionHead' id='blockbased-transforms'><span class='titlemark'>4   </span> <a id='x1-50004'></a>Block-based transforms</h3>
+   <h3 class='sectionHead' id='blockbased-transforms'><span class='titlemark'>4   </span>   <a id='x1-50004'></a>Block-based transforms</h3>
 <!-- l. 130 --><p class='noindent'>Depending on the content of an image and the spatial transform, it can be necessary
 to divide the image into 2D chunks (usually called <span class='ecti-1000'>tiles </span>or <span class='ecti-1000'>blocks</span>), and encode each
 chunk independently. In general:
@@ -127,7 +127,7 @@ chunk independently. In general:
      partition can be adaptive and, in this case, should be found using RDO
      (Rate Distortion Optimization)<span class='footnote-mark'><a href='#fn6x0' id='fn6x0-bk'><sup class='textsuperscript'>6</sup></a></span><a id='x1-5005f6'></a>.</li></ol>
    
-   <h3 class='sectionHead' id='handcrafted-vs-learned-transforms'><span class='titlemark'>5   </span> <a id='x1-60005'></a>“Hand-crafted” VS learned transforms</h3>
+   <h3 class='sectionHead' id='handcrafted-vs-learned-transforms'><span class='titlemark'>5   </span>   <a id='x1-60005'></a>“Hand-crafted” VS learned transforms</h3>
 <!-- l. 150 --><p class='noindent'>Using machine learning techniques (for example, with an artificial neural network), it
 is possible to build a machine-krafted transform, specifically tuned for some type of
 images, or at least, capable of determining specific features in the images. This
@@ -138,7 +138,7 @@ algorithms that can be more efficient than those in which the transforms are
 pre-defined.
    
 </p>
-   <h3 class='sectionHead' id='linearity'><span class='titlemark'>6   </span> <a id='x1-70006'></a>Linearity</h3>
+   <h3 class='sectionHead' id='linearity'><span class='titlemark'>6   </span>   <a id='x1-70006'></a>Linearity</h3>
 <!-- l. 164 --><p class='noindent'>Linear systems satisfy the Superposition Principle that basically sais that the
 transform of linear combination of signals is equal to the linear combination of the
 transform of the signals. This makes the systems predictable and easier to analyze.
@@ -146,14 +146,14 @@ Thus for example, if we double the input of a linear system we now that the outp
 will be also doubled.
    
 </p>
-   <h3 class='sectionHead' id='orthogonality'><span class='titlemark'>7   </span> <a id='x1-80007'></a>Orthogonality</h3>
+   <h3 class='sectionHead' id='orthogonality'><span class='titlemark'>7   </span>   <a id='x1-80007'></a>Orthogonality</h3>
 <!-- l. 172 --><p class='noindent'>In Transform Coding, (among other reasong) orthogonality is interesting because the
 resulting coefficients will not share information (in terms the similarity between the
 input signal and the basis functions). This maximizes energy accumulation in the
 transform domain. Orthogonality implies linearity.
    
 </p>
-   <h3 class='sectionHead' id='filter-symmetry'><span class='titlemark'>8   </span> <a id='x1-90008'></a>Filter symmetry</h3>
+   <h3 class='sectionHead' id='filter-symmetry'><span class='titlemark'>8   </span>   <a id='x1-90008'></a>Filter symmetry</h3>
                                                                   
 
                                                                   
@@ -165,7 +165,7 @@ ringing artifacts are generated at the edges of the objects of the encoded
 image.
    
 </p>
-   <h3 class='sectionHead' id='biorthogonality'><span class='titlemark'>9   </span> <a id='x1-100009'></a>Bi-orthogonality</h3>
+   <h3 class='sectionHead' id='biorthogonality'><span class='titlemark'>9   </span>   <a id='x1-100009'></a>Bi-orthogonality</h3>
 <!-- l. 187 --><p class='noindent'>It is mathematically proven that you cannot have a wavelet that is finite, orthogonal,
 and symmetric all at the same time (with the exception of the very blocky Haar
 wavelet). Bi-orthogonal transforms, on the other hand, can be created using
@@ -175,19 +175,19 @@ recognized because the synthesis matrix is not the transpose of the analysis
 matrix.
    
 </p>
-   <h3 class='sectionHead' id='orthonormality'><span class='titlemark'>10   </span> <a id='x1-1100010'></a>Orthonormality</h3>
+   <h3 class='sectionHead' id='orthonormality'><span class='titlemark'>10   </span>   <a id='x1-1100010'></a>Orthonormality</h3>
 <!-- l. 197 --><p class='noindent'>An orthonormal transform is a orthogonal transform that satisfy that after using the
 analysis and the synthesis transform, we obtain exactly the same input signal. In
 a orthogonal transform, the output could be amplified (depending on the
 transform)
    
 </p>
-   <h3 class='sectionHead' id='separability'><span class='titlemark'>11   </span> <a id='x1-1200011'></a>Separability</h3>
+   <h3 class='sectionHead' id='separability'><span class='titlemark'>11   </span>   <a id='x1-1200011'></a>Separability</h3>
 <!-- l. 203 --><p class='noindent'>A separable transform is those in which the transform of a multidimensional signal is
 equal to the unidimensional transform applied to each dimension.
    
 </p>
-   <h3 class='sectionHead' id='gaussian-sources-and-the-central-limit-theorem'><span class='titlemark'>12   </span> <a id='x1-1300012'></a>Gaussian sources and the Central Limit Theorem</h3>
+   <h3 class='sectionHead' id='gaussian-sources-and-the-central-limit-theorem'><span class='titlemark'>12   </span>   <a id='x1-1300012'></a>Gaussian sources and the Central Limit Theorem</h3>
 <!-- l. 208 --><p class='noindent'>In Gaussian signals, the samples follow a Gaussian distribution. In the real world,
 signals are rarely perfectly perfectly mathematical. However, the Central Limit
 Theorem states that when you add many independent random signals together, their
@@ -197,7 +197,7 @@ sum naturally gravitates toward a Gaussian distribution.
                                                                   
    
 </p>
-   <h3 class='sectionHead' id='discrete-cosine-transform-dct'><span class='titlemark'>13   </span> <a id='x1-1400013'></a>Discrete Cosine Transform (DCT)</h3>
+   <h3 class='sectionHead' id='discrete-cosine-transform-dct'><span class='titlemark'>13   </span>   <a id='x1-1400013'></a>Discrete Cosine Transform (DCT)</h3>
 <!-- l. 215 --><p class='noindent'>The DCT is orthonormal and separable. It is usually applied by blocks of 8x8 pixels
 because:
      </p><ol class='enumerate1'>
@@ -206,20 +206,32 @@ because:
      full-resolution DCT).
      </li>
 <li class='enumerate' id='x1-14004x2'>It is faster: the DCT requires <span class='mathjax-inline'>\(N\log _2(N)\)</span> operations while blocking only <span class='mathjax-inline'>\(N\)</span>.</li></ol>
-<!-- l. 225 --><p class='indent'>   In VCF has been implemented the  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-DCT.ipynb'>2D-DCT</a>.
+<!-- l. 225 --><p class='indent'>   In VCF has been implemented the <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-DCT.ipynb'>2D-DCT</a>.
+</p><!-- l. 228 --><p class='indent'>   At low bit-rates, the quantization of the blocks generates steps at their borders
+(blocking). The decoder of 2D-DCT can smooth them with a deblocking filter (<span class='ectt-1000'>-D</span>),
+similar to the one of H.264/AVC <span class='cite'>[<a href='#Xlist2003adaptive'>5</a>]</span>, that only modifies the small steps between flat
+regions (that are usually artifacts, and not edges of the image), with thresholds
+proportional to the quantization step. In the image <span class='ecti-1000'>mobile</span>, it reduces the rate
+between 1.4% and 2.7% for the same RMSE (up to 0.3 dB at low bit-rates). The filter
+is adjusted to minimize the RMSE, so it is conservative: the blocks are softened, but
+they are still visible. Video codecs use it inside the prediction loop (see <a href='https://sistemas-multimedia.github.io/contents/temporal_transforms/'>Temporal
+Transforms</a>).
    
 </p>
-   <h3 class='sectionHead' id='modified-dct-mdct'><span class='titlemark'>14   </span> <a id='x1-1500014'></a>Modified DCT (MDCT)</h3>
-<!-- l. 229 --><p class='noindent'>To avoid blockiness we can overlap the blocks. The MDCT was speficically designed
-to avoid this artifact. See  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-MDCT.ipynb'>2D-MDCT</a>.
+   <h3 class='sectionHead' id='modified-dct-mdct'><span class='titlemark'>14   </span>   <a id='x1-1500014'></a>Modified DCT (MDCT)</h3>
+<!-- l. 243 --><p class='noindent'>To avoid blockiness we can overlap the blocks. The MDCT was speficically designed
+to avoid this artifact. See <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-MDCT.ipynb'>2D-MDCT</a>.
    
 </p>
-   <h3 class='sectionHead' id='karhunenloeve-transform-klt'><span class='titlemark'>15   </span> <a id='x1-1600015'></a>Karhunen–Loève Transform (KLT)</h3>
-<!-- l. 234 --><p class='noindent'>In the KLT the basis funtions are the eigenvectors of the covariance matrix of the
-input data. In terms of energy concentration (also called  <a href='https://web.stanford.edu/class/ee398a/handouts/lectures/07-TransformCoding.pdf'>transform coding gain</a> <span class='cite'>[<a href='#Xsayood2017introduction'>5</a>]</span>),
+   <h3 class='sectionHead' id='karhunenloeve-transform-klt'><span class='titlemark'>15   </span>   <a id='x1-1600015'></a>Karhunen–Loève Transform (KLT)</h3>
+                                                                  
+
+                                                                  
+<!-- l. 248 --><p class='noindent'>In the KLT the basis funtions are the eigenvectors of the covariance matrix of the
+input data. In terms of energy concentration (also called <a href='https://web.stanford.edu/class/ee398a/handouts/lectures/07-TransformCoding.pdf'>transform coding gain</a> <span class='cite'>[<a href='#Xsayood2017introduction'>6</a>]</span>),
 for a zero-mean Gaussian sources the KLT is optimal among all orthogonal
 transforms.
-</p><!-- l. 241 --><p class='indent'>   Like the other transforms studied here, the KLT is orthonormal but in general not
+</p><!-- l. 255 --><p class='indent'>   Like the other transforms studied here, the KLT is orthonormal but in general not
 separable, and applied block-by-block for two main reasons:
      </p><ol class='enumerate1'>
 <li class='enumerate' id='x1-16002x1'>The basis (eigenvectors) are signal dependent and therefore, the decoder
@@ -232,13 +244,13 @@ separable, and applied block-by-block for two main reasons:
      detailed, uncorrelated grass). Therefore, if you apply a global KLT to the
      whole image, it creates a set of basis functions that average out the sky
      and the grass. This "average" basis isn’t optimal for either region.</li></ol>
-<!-- l. 258 --><p class='indent'>   A 2D-blocks version of the KLT can be found in  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-KLT.ipynb'>2D-KLT</a>. Notice that only a
+<!-- l. 272 --><p class='indent'>   A 2D-blocks version of the KLT can be found in <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-KLT.ipynb'>2D-KLT</a>. Notice that only a
 single analysis matrix has been used when encoding the whole image (and only a
 synthesis matrix can be used for decoding).
    
 </p>
-   <h3 class='sectionHead' id='discrete-wavelet-transform-dwt'><span class='titlemark'>16   </span> <a id='x1-1700016'></a>Discrete Wavelet Transform (DWT)</h3>
-<!-- l. 264 --><p class='noindent'>The DWT is linear, separable and at least bi-orthogonal. Compared to the DCT, in
+   <h3 class='sectionHead' id='discrete-wavelet-transform-dwt'><span class='titlemark'>16   </span>   <a id='x1-1700016'></a>Discrete Wavelet Transform (DWT)</h3>
+<!-- l. 278 --><p class='noindent'>The DWT is linear, separable and at least bi-orthogonal. Compared to the DCT, in
 the DWT the basis functions have a local support (are not infinite as the cosine
 functions), and the DWT coefficients express both frequency and locality (in the
 original image). This has two main advantages:
@@ -248,19 +260,17 @@ original image). This has two main advantages:
      </li>
 <li class='enumerate' id='x1-17004x2'>In general, the energy compactation generated by the DWT is superior to
      the achieved by the DCT.</li></ol>
-<!-- l. 276 --><p class='indent'>   VCF implements  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-KLT.ipynb'>2D-DWT</a>.
+<!-- l. 290 --><p class='indent'>   VCF implements <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-DWT.ipynb'>2D-DWT</a>.
    
 </p>
-   <h3 class='sectionHead' id='rdoptimized-learned-block-transform-lbt'><span class='titlemark'>17   </span> <a id='x1-1800017'></a>RD-optimized Learned Block Transform (LBT)</h3>
-                                                                  
-
-                                                                  
-<!-- l. 280 --><p class='noindent'>Neural networks are good learning things. Specifically, autoencoders are
-capable of matching correspondences between input and output tensors. If we
-design a 2-layers autoencoder where the neurons do not use any activation
-function and we train it to minimize the cost function </p><div class='mathjax-env mathjax-equation'>\begin{equation} J = D + \lambda R, \end{equation}</div><p><a id='x1-18001r1'></a> where <span class='mathjax-inline'>\(D\)</span> represents
-distortion and <span class='mathjax-inline'>\(R\)</span> bit-rate, we will build a Rate/Distortion (RD) optimized
-transformation. Notice that, unlike the KLT, now we are considering the
+   <h3 class='sectionHead' id='rdoptimized-learned-block-transform-lbt'><span class='titlemark'>17   </span>   <a id='x1-1800017'></a>RD-optimized Learned Block Transform (LBT)</h3>
+<!-- l. 294 --><p class='noindent'>Neural networks are good learning things. Specifically, autoencoders are capable of
+matching correspondences between input and output tensors. If we design a 2-layers
+autoencoder where the neurons do not use any activation function and we train it to
+minimize the cost function </p><div class='mathjax-env mathjax-equation'>\begin{equation} J = D + \lambda R, \end{equation}</div>
+<p><a id='x1-18001r1'></a>
+<!-- l. 302 --></p><p class='indent'>   where <span class='mathjax-inline'>\(D\)</span> represents distortion and <span class='mathjax-inline'>\(R\)</span> bit-rate, we will build a Rate/Distortion (RD)
+optimized transformation. Notice that, unlike the KLT, now we are considering the
 quantization and the entropy coding subsystems (and their parameters, such as the
 quantization step size and the order of the context modeling) to minimize
 the <span class='mathjax-inline'>\(J\)</span> tradeoff between <span class='mathjax-inline'>\(D\)</span> and <span class='mathjax-inline'>\(R\)</span> (in the KLT we only minimize <span class='mathjax-inline'>\(D\)</span>). <span class='mathjax-inline'>\(\lambda \)</span> controls our
@@ -276,90 +286,100 @@ preference:
      groups and compress features (“transform coefficients”, in this case) even
      a the cost of a high distortion. Therefore, the transform will be optimized
      for low bit-rates.</li></ol>
-<!-- l. 308 --><p class='indent'>   In VCF has been implemented a block-wise  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-LBT.ipynb'>2D-LBT</a>.
+<!-- l. 322 --><p class='indent'>   In VCF has been implemented a block-wise <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-LBT.ipynb'>2D-LBT</a>.
    
 </p>
-   <h3 class='sectionHead' id='todo'><span class='titlemark'>18   </span> <a id='x1-1900018'></a>To-Do</h3>
-<!-- l. 312 --><p class='noindent'>
-     </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-19002x1'>
-     <!-- l. 313 --><p class='noindent'>The current implementation of LBT is not separable (the transform matrices
-     has been found for the complete blocks). If <span class='mathjax-inline'>\(T(\mathbf {X})\)</span> represents the transform of the
-     block <span class='mathjax-inline'>\(\mathbf {X}\)</span> modify  <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-LBT.ipynb'>2D-LBT</a> to train <span class='mathjax-inline'>\(\mathbf {A}\in \mathbb {R}^{B\times B}\)</span>, where <span class='mathjax-inline'>\(B\)</span> is the side of the square blocks,
-     being<span class='footnote-mark'><a href='#fn7x0' id='fn7x0-bk'><sup class='textsuperscript'>7</sup></a></span><a id='x1-19003f7'></a>
-     </p><div class='mathjax-env mathjax-equation'>\begin{equation} T(\mathbf {X}) = \mathbf {A}\mathbf {X}\mathbf {A}^T. \end{equation}</div><a id='x1-19006r3'></a>
-     <!-- l. 329 --><p class='noindent'>Sumarizing, the transform is applied first by rows and the by columns. The
-     transform matrix is smaller.
+   <h3 class='sectionHead' id='todo'><span class='titlemark'>18   </span>   <a id='x1-1900018'></a>To-Do</h3>
+<!-- l. 326 --><p class='noindent'>
                                                                   
 
                                                                   
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-19002x1'>
+     <!-- l. 327 --><p class='noindent'>The current implementation of LBT is not separable (the transform matrices
+     has been found for the complete blocks). If <span class='mathjax-inline'>\(T(\mathbf {X})\)</span> represents the transform of the
+     block <span class='mathjax-inline'>\(\mathbf {X}\)</span> modify <a href='https://github.com/Sistemas-Multimedia/VCF/blob/main/notebooks/2D-LBT.ipynb'>2D-LBT</a> to train <span class='mathjax-inline'>\(\mathbf {A}\in \mathbb {R}^{B\times B}\)</span>, where <span class='mathjax-inline'>\(B\)</span> is the side of the square blocks,
+     being<span class='footnote-mark'><a href='#fn7x0' id='fn7x0-bk'><sup class='textsuperscript'>7</sup></a></span><a id='x1-19003f7'></a>
+     </p><div class='mathjax-env mathjax-equation'>\begin{equation} T(\mathbf {X}) = \mathbf {A}\mathbf {X}\mathbf {A}^T. \end{equation}</div>
+<a id='x1-19006r3'></a>
+     <!-- l. 343 --><p class='noindent'>Sumarizing, the transform is applied first by rows and the by columns. The
+     transform matrix is smaller.
      </p></li>
 <li class='enumerate' id='x1-19008x2'>
-     <!-- l. 332 --><p class='noindent'>In the current implementation </p><div class='mathjax-env mathjax-equation'>\begin{equation} R = \frac {1}{N}\sum _{i=1}^{N} \log (\sigma _i^2), \end{equation}</div><a id='x1-19009r4'></a> where <span class='mathjax-inline'>\(N\)</span> is the number of pixels/block and <span class='mathjax-inline'>\(\sigma ^2_i\)</span> is the
-     variance of the <span class='mathjax-inline'>\(i\)</span>-the coefficient inside of each block. Obviously, <span class='mathjax-inline'>\(R\)</span> is only an
-     estimation of the (inverse of) real bit-rate, which depends also on the QSS and
-     the entropy encoder parameter(s). Try to improve the accuracy of this term of
-     the cost function. Modify any other training parameter (such as the number of
-     epochs) to achive this goal.
-     </li>
+     <!-- l. 346 --><p class='noindent'>In the current implementation </p><div class='mathjax-env mathjax-equation'>\begin{equation} R = \frac {1}{N}\sum _{i=1}^{N} \log (\sigma _i^2), \end{equation}</div>
+<a id='x1-19009r4'></a>
+     <!-- l. 350 --><p class='noindent'>where <span class='mathjax-inline'>\(N\)</span> is the number of pixels/block and <span class='mathjax-inline'>\(\sigma ^2_i\)</span> is the variance of the <span class='mathjax-inline'>\(i\)</span>-the coefficient
+     inside of each block. Obviously, <span class='mathjax-inline'>\(R\)</span> is only an estimation of the (inverse of) real
+     bit-rate, which depends also on the QSS and the entropy encoder parameter(s).
+     Try to improve the accuracy of this term of the cost function. Modify any
+     other training parameter (such as the number of epochs) to achive this
+     goal.
+     </p></li>
 <li class='enumerate' id='x1-19011x3'>Remove from the code all the part related with the perceptual quantization.
      The QSS matrices are specific for the 2D-DCT.
 </li></ol>
    
-   <h3 class='sectionHead' id='resources'><span class='titlemark'>19   </span> <a id='x1-2000019'></a>Resources</h3>
-<!-- l. 352 --><p class='noindent'>
+   <h3 class='sectionHead' id='resources'><span class='titlemark'>19   </span>   <a id='x1-2000019'></a>Resources</h3>
+<!-- l. 366 --><p class='noindent'>
      </p><ol class='enumerate1'>
-<li class='enumerate' id='x1-20002x1'> <a href='https://github.com/vicente-gonzalez-ruiz/DCT2D/blob/master/src/DCT2D/YCoCg_2D_DCT_SQ.ipynb'>Image Compression with YCoCg + 2D-DCT</a>.
-     </li>
-<li class='enumerate' id='x1-20004x2'> <a href='https://www.tensorflow.org/tutorials/generative/data_compression'>Learned data compression</a>.
-     </li>
-<li class='enumerate' id='x1-20006x3'> <a href='https://github.com/vicente-gonzalez-ruiz/learned_image_compression/blob/main/notebooks/LIC.ipynb'>Learned Image Compression (LIC) using auto-encoders</a>.
-     </li>
-<li class='enumerate' id='x1-20008x4'> <a href='https://github.com/vicente-gonzalez-ruiz/learned_image_compression/blob/main/notebooks/AutoencoderBlockCompression.ipynb'>AutoencoderBlockCompression.ipynb</a>.
+<li class='enumerate' id='x1-20002x1'><a href='https://github.com/vicente-gonzalez-ruiz/DCT2D/blob/master/src/DCT2D/YCoCg_2D_DCT_SQ.ipynb'>Image Compression with YCoCg + 2D-DCT</a>.
                                                                   
 
                                                                   
      </li>
-<li class='enumerate' id='x1-20010x5'>  <a href='https://github.com/fchollet/deep-learning-with-python-notebooks'>Companion  Jupyter  notebooks  for  the  book  “Deep  Learning  with
+<li class='enumerate' id='x1-20004x2'><a href='https://www.tensorflow.org/tutorials/generative/data_compression'>Learned data compression</a>.
+     </li>
+<li class='enumerate' id='x1-20006x3'><a href='https://github.com/vicente-gonzalez-ruiz/learned_image_compression/blob/main/notebooks/LIC.ipynb'>Learned Image Compression (LIC) using auto-encoders</a>.
+     </li>
+<li class='enumerate' id='x1-20008x4'><a href='https://github.com/vicente-gonzalez-ruiz/learned_image_compression/blob/main/notebooks/AutoencoderBlockCompression.ipynb'>AutoencoderBlockCompression.ipynb</a>.
+     </li>
+<li class='enumerate' id='x1-20010x5'><a href='https://github.com/fchollet/deep-learning-with-python-notebooks'>Companion  Jupyter  notebooks  for  the  book  “Deep  Learning  with
      Python”</a> <span class='cite'>[<a href='#Xchollet2021deep'>1</a>]</span>.
      </li>
-<li class='enumerate' id='x1-20012x6'> <a href='https://github.com/Sistemas-Multimedia/Sistemas-Multimedia.github.io/blob/master/contents/spatial_transforms/notebooks/learned_transform_autoencoder.ipynb'>Learned transform autoencoder</a>.</li></ol>
+<li class='enumerate' id='x1-20012x6'><a href='https://github.com/Sistemas-Multimedia/Sistemas-Multimedia.github.io/blob/master/contents/spatial_transforms/notebooks/learned_transform_autoencoder.ipynb'>Learned transform autoencoder</a>.</li></ol>
    
-   <h3 class='sectionHead' id='references'><span class='titlemark'>20   </span> <a id='x1-2100020'></a>References</h3>
-   <div class='thebibliography'>
-   <p class='bibitem'><span class='biblabel'>
- [1]<span class='bibsp'>   </span></span><a id='Xchollet2021deep'></a>Francois Chollet.  <a href='https://sourestdeeds.github.io/pdf/Deep%20Learning%20with%20Python.pdf'><span class='ecti-1000'>Deep learning with Python</span></a>. Simon and Schuster, 2021.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [2]<span class='bibsp'>   </span></span><a id='Xvruiz__DCT'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/DCT'>The DCT (Discrete Cosine Transform)</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [3]<span class='bibsp'>   </span></span><a id='Xvruiz__DWT'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/DWT'>The DWT (Discrete Wavelet Transform)</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [4]<span class='bibsp'>   </span></span><a id='Xvruiz__information_theory'></a>V. González-Ruiz.  <a href='https://github.com/vicente-gonzalez-ruiz/information_theory'>Information Theory</a>.
-   </p>
-   <p class='bibitem'><span class='biblabel'>
- [5]<span class='bibsp'>   </span></span><a id='Xsayood2017introduction'></a>K. Sayood.     <a href='http://rahilshaikh.weebly.com/uploads/1/1/6/3/11635894/data_compression.pdf'><span class='ecti-1000'>Introduction  to  Data  Compression</span></a>   <a href='https://people.cs.nctu.edu.tw/~cmliu/Courses/Compression/'><span class='ecti-1000'>(Slides)</span></a>.   Morgan
-   Kaufmann, 2017.
-</p>
-   </div>
+   <h3 class='sectionHead' id='references'><span class='titlemark'>20   </span>   <a id='x1-2100020'></a>References</h3>
+   <section class='thebibliography' role='doc-bibliography'><dl><dt>
+ [1]</dt><dd><a id='Xchollet2021deep'></a>Francois Chollet. <a href='https://sourestdeeds.github.io/pdf/Deep%20Learning%20with%20Python.pdf'><span class='ecti-1000'>Deep learning with Python</span></a>. Simon and Schuster, 2021.
+   </dd><dt>
+ [2]</dt><dd><a id='Xvruiz__DCT'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/DCT'>The DCT (Discrete Cosine Transform)</a>.
+   </dd><dt>
+ [3]</dt><dd><a id='Xvruiz__DWT'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/DWT'>The DWT (Discrete Wavelet Transform)</a>.
+   </dd><dt>
+ [4]</dt><dd><a id='Xvruiz__information_theory'></a>V. González-Ruiz. <a href='https://github.com/vicente-gonzalez-ruiz/information_theory'>Information Theory</a>.
+   </dd><dt>
+ [5]</dt><dd><a id='Xlist2003adaptive'></a>P. List,   A. Joch,   J. Lainema,   G. Bjøntegaard,   and   M. Karczewicz.
+   <a href='https://doi.org/10.1109/TCSVT.2003.815175'>Adaptive Deblocking Filter</a>. <span class='ecti-1000'>IEEE Transactions on Circuits and Systems for
+   Video Technology</span>, 13(7):614–619, 2003.
                                                                   
 
                                                                   
-   <div class='footnotes'><a id='x1-2002x1'></a>
-<!-- l. 48 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>We will see this with more detail later in this course.</span></p><a id='x1-2004x1'></a>
-<!-- l. 62 --><p class='indent'>     <span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>That depends on the position of the coefficient in the transformed domain.</span></p><a id='x1-3004x3'></a>
-<!-- l. 80 --><p class='noindent'><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>When the entropy is decreased while the information is preserved, this usually means that
-an entropy encoding algorithm will perform better.</span></p><a id='x1-3006x4'></a>
-<!-- l. 86 --><p class='noindent'><span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>Quantization is a discrete operation constrained by the number of bits used to represent
+   </dd><dt>
+ [6]</dt><dd><a id='Xsayood2017introduction'></a>K. Sayood. <a href='http://rahilshaikh.weebly.com/uploads/1/1/6/3/11635894/data_compression.pdf'><span class='ecti-1000'>Introduction to Data Compression</span></a> <a href='https://people.cs.nctu.edu.tw/~cmliu/Courses/Compression/'><span class='ecti-1000'>(Slides)</span></a>. Morgan Kaufmann,
+   2017.
+   </dd></dl></section>
+   <div class='footnotes'>     <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 48 --><p class='noindent'><a id='x1-2002x1'></a><span class='footnote-mark'><a href='#fn1x0-bk' id='fn1x0'><sup class='textsuperscript'>1</sup></a></span><span class='ecrm-0800'>We will see this with more detail later in this course.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 62 --><p class='noindent'><a id='x1-2004x1'></a><span class='footnote-mark'><a href='#fn2x0-bk' id='fn2x0'><sup class='textsuperscript'>2</sup></a></span><span class='ecrm-0800'>That depends on the position of the coefficient in the transformed domain.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 80 --><p class='noindent'><a id='x1-3004x3'></a><span class='footnote-mark'><a href='#fn3x0-bk' id='fn3x0'><sup class='textsuperscript'>3</sup></a></span><span class='ecrm-0800'>When the entropy is decreased while the information is preserved, this usually means that
+an entropy encoding algorithm will perform better.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 86 --><p class='noindent'><a id='x1-3006x4'></a><span class='footnote-mark'><a href='#fn4x0-bk' id='fn4x0'><sup class='textsuperscript'>4</sup></a></span><span class='ecrm-0800'>Quantization is a discrete operation constrained by the number of bits used to represent
 the quantization indexes. When the dynamic range of a signal is high, this makes possible to
-use more quantization levels and therefore, a higher number of available RD points.</span></p><a id='x1-4002x3'></a>
-<!-- l. 117 --><p class='indent'>     <span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>In the case of a spatial transform, a subband is form by all the coefficients that describe
+use more quantization levels and therefore, a higher number of available RD points.</span></p></aside> 
+ <aside class='footnotetext' role='doc-footnote'>
+<!-- l. 117 --><p class='noindent'><a id='x1-4002x3'></a><span class='footnote-mark'><a href='#fn5x0-bk' id='fn5x0'><sup class='textsuperscript'>5</sup></a></span><span class='ecrm-0800'>In the case of a spatial transform, a subband is form by all the coefficients that describe
 the same frequency components in different areas or resolutions (when available) of the
-image.</span></p><a id='x1-5006x6'></a>
-<!-- l. 144 --><p class='noindent'><span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>If no other more important requirement exists, such as multiresolution.</span></p><a id='x1-19004x7'></a>
-<!-- l. 324 --><p class='noindent'><span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>In the current implementation, </span></p><div class='mathjax-env mathjax-equation'>\begin{equation} T(\mathbf {X}) = \mathbf {B}\mathbf {X}, \end{equation}</div><a id='x1-19005r2'></a> <span class='ecrm-0800'>where </span><span class='mathjax-inline'>\(\mathbf {B}\in \mathbb {R}^{B^2\times B^2}\)</span><span class='ecrm-0800'>.</span>                                                                </div>
+image.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 144 --><p class='noindent'><a id='x1-5006x6'></a><span class='footnote-mark'><a href='#fn6x0-bk' id='fn6x0'><sup class='textsuperscript'>6</sup></a></span><span class='ecrm-0800'>If no other more important requirement exists, such as multiresolution.</span></p></aside> 
+<aside class='footnotetext' role='doc-footnote'>
+<!-- l. 338 --><p class='noindent'><a id='x1-19004x7'></a><span class='footnote-mark'><a href='#fn7x0-bk' id='fn7x0'><sup class='textsuperscript'>7</sup></a></span><span class='ecrm-0800'>In the current implementation, </span></p><div class='mathjax-env mathjax-equation'>\begin{equation} T(\mathbf {X}) = \mathbf {B}\mathbf {X}, \end{equation}</div>
+<a id='x1-19005r2'></a>
+<!-- l. 338 --><p class='indent'>   <span class='ecrm-0800'>where </span><span class='mathjax-inline'>\(\mathbf {B}\in \mathbb {R}^{B^2\times B^2}\)</span><span class='ecrm-0800'>.</span></p></aside> 
+                                                                                                             </div>
  
 </body> 
 </html>
